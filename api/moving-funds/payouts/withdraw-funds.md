@@ -250,6 +250,157 @@ mutation ($input: CreateWithdrawalInput!) {
 {% endtab %}
 {% endtabs %}
 
+### Payouts to joint accounts <a href="#user-content-joint-sub-clients" id="user-content-joint-sub-clients"></a>
+
+For a [`JOINT` sub-client](../../accounts/virtual-account-numbers/create-sub-clients/joint-vans.md), you can also tell us which account holder is sending the money. Send the `sender` object together with the `subClientId`, with the `firstName` and `lastName` of that holder, the same as in `accountHolders`. We use the details we already have for that holder, so you do not need to send them again. Without `sender`, the joint sub-client itself is the sender. If `sender` does not match an account holder, no withdrawal is created and the reply has the code `ACCOUNT_HOLDER_NOT_FOUND`.
+
+In the example below, Emily Smith withdraws AUD 1,000. She is one of the two account holders of a joint sub-client.
+
+{% tabs %}
+{% tab title="JavaScript" %}
+```javascript
+const bodyJSON = {
+  variables: {
+    input: {
+      amount: 1000,
+      currency: "AUD",
+      externalReference: "invoice #1234",
+      recipientId: "60711a5ec078ba061f62352b",
+      subClientId: "690862b1c4f2a93d7e5f1a20",
+      sender: {
+        firstName: "Emily",
+        lastName: "Smith",
+      },
+      externalId: "123443212",
+      idempotencyKey: "123443212",
+    },
+  },
+  query: `
+mutation ($input: CreateWithdrawalInput!) {
+  createWithdrawal(input: $input) {
+    success code message
+    withdrawal {
+      id status amount currency
+      sender {
+        firstName middleName lastName dob accountName email mobile
+        address {
+          building street suburb state postcode country
+        }
+      }
+      subClient {
+        id fullName clientType
+      }
+    }
+  }
+}`,
+};
+```
+{% endtab %}
+
+{% tab title="GraphQL Query" %}
+```graphql
+ mutation($input: CreateWithdrawalInput!) {
+  createWithdrawal(input: $input) {
+    success
+    code
+    message
+    withdrawal {
+      id
+      status
+      amount
+      currency
+      sender {
+        firstName
+        middleName
+        lastName
+        dob
+        accountName
+        email
+        mobile
+        address {
+          building
+          street
+          suburb
+          state
+          postcode
+          country
+        }
+        # more properties available, see API schema
+      }
+      subClient {
+        id
+        fullName
+        clientType
+      }
+    }
+  }
+}
+```
+{% endtab %}
+
+{% tab title="Variables" %}
+```javascript
+ {
+  "input": {
+    "amount": 1000,
+    "currency": "AUD",
+    "externalReference": "invoice #1234",
+    "recipientId": "60711a5ec078ba061f62352b",
+    "subClientId": "690862b1c4f2a93d7e5f1a20",
+    "sender": {
+      "firstName": "Emily",
+      "lastName": "Smith"
+    },
+    "externalId": "123443212",
+    "idempotencyKey": "123443212"
+  }
+}
+```
+{% endtab %}
+
+{% tab title="Response" %}
+```javascript
+{
+  "data": {
+    "createWithdrawal": {
+      "success": true,
+      "code": "SUCCESS",
+      "message": "Withdrawal was created",
+      "withdrawal": {
+        "id": "60711af8c078ba061f623531",
+        "status": "INITIALISED",
+        "amount": 1000,
+        "currency": "AUD",
+        "sender": {
+          "firstName": "Emily",
+          "middleName": null,
+          "lastName": "Smith",
+          "dob": "1981-03-04",
+          "accountName": "Duncan Brian Smith and Emily Smith",
+          "email": "emily.smith@example.com",
+          "mobile": "+61 422 832 842",
+          "address": {
+            "building": "25",
+            "street": "Moore St",
+            "suburb": "Waterloo",
+            "state": "NSW",
+            "postcode": "2017",
+            "country": "AU"
+          }
+        },
+        "subClient": {
+          "id": "690862b1c4f2a93d7e5f1a20",
+          "fullName": "Duncan Brian Smith and Emily Smith",
+          "clientType": "JOINT"
+        }
+      }
+    }
+  }
+}
+```
+{% endtab %}
+{% endtabs %}
+
 {% hint style="warning" %}
 We are legally obliged to collect the actual sender and beneficiary details. Please do not send us intermediate organisation details such as exchanges, banks, gateways, etc.
 
