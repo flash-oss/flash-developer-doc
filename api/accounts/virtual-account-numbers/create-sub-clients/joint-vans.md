@@ -46,6 +46,8 @@ You can read the holders back at any time via the `accountHolders` field of the 
 You cannot add or remove account holders, or change their details, after the sub-client is created. [`updateSubClient`](../disable-activate-and-update-sub-clients.md#updating-sub-clients) changes `externalId`, `address` and `postalAddress` only. If the holders change, create a new sub-client and disable the old one.
 {% endhint %}
 
+When you withdraw funds on behalf of a joint sub-client, you can tell us which account holder is sending the money. See the example in [Withdraw funds](../../../moving-funds/payouts/withdraw-funds.md#user-content-joint-sub-clients).
+
 ### Example
 
 A joint VAN is registered to a married couple, Duncan and Emily Smith. Duncan’s ID is his passport. Emily’s ID is her driver licence.
