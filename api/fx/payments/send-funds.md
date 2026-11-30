@@ -144,7 +144,7 @@ A `sender` object submitted this way cannot carry principals either. To attach [
 \
 Alternatively, if your account is configured to send funds **on behalf of** your [sub-clients](https://developer.flash-payments.com/sub-clients), you may provide us with the `subClientId` and the FX payment created will be linked to that sub-client. In this case the sub-client will be used as the sender and reported to the government.
 
-To use `subClientId` as the sender for your withdrawal, please execute the `createPayment` mutation as below.
+To use `subClientId` as the sender for your FX payment, please execute the `createPayment` mutation as below.
 
 {% tabs %}
 {% tab title="JavaScript" %}
@@ -252,6 +252,8 @@ mutation ($input: PaymentInput!) {
 ```
 {% endtab %}
 {% endtabs %}
+
+For a [`JOINT` sub-client](../../accounts/virtual-account-numbers/create-sub-clients/joint-vans.md), you can also tell us which account holder is sending the money. It works the same way as for withdrawals. See the example in [Withdraw funds.](../../moving-funds/payouts/withdraw-funds.md#user-content-joint-sub-clients)
 
 If your company is the ultimate sender for an FX payment, you can skip both the `senderId` and `subClientId`. In this situation, we will use your company’s Flash account as the sender for the payment. Please note that a new sender record will not be created in this case.
 
