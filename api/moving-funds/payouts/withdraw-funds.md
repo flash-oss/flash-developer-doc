@@ -250,7 +250,7 @@ mutation ($input: CreateWithdrawalInput!) {
 {% endtab %}
 {% endtabs %}
 
-#### Payouts to joint accounts <a href="#user-content-joint-sub-clients" id="user-content-joint-sub-clients"></a>
+#### Withdrawals for joint sub-clients <a href="#user-content-joint-sub-clients" id="user-content-joint-sub-clients"></a>
 
 For a [`JOINT` sub-client](../../accounts/virtual-account-numbers/create-sub-clients/joint-vans.md), you can also tell us which account holder is sending the money. Send the `sender` object together with the `subClientId`, with the `firstName` and `lastName` of that holder, the same as in `accountHolders`. We use the details we already have for that holder, so you do not need to send them again. Without `sender`, the joint sub-client itself is the sender. If `sender` does not match an account holder, no withdrawal is created and the reply has the code `ACCOUNT_HOLDER_NOT_FOUND`.
 
