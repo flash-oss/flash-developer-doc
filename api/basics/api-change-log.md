@@ -4,6 +4,19 @@ description: History of changes to this API schema
 
 # API change log
 
+## 2026-12-02
+
+### Added
+
+* The `bankInfo` query now also finds banks by `ifsc` (India), `clabe` (Mexico), `ncc` (New Zealand), `rtn` (US) and `crn` (Canada).
+* New `branch` field on the `BankInfo` type.
+
+### Changed
+
+* Before you use `bankInfo`, you must accept the Bank Info disclaimer in Flash Connect. If you do not accept it, the query returns the `BANK_INFO_API_DISABLED` error.
+* BSB lookups stay free. Other lookups are billable. The first 1,000 each month are free. See Billing.
+* If a code fails the check for its type, or if the lookup does not complete, `bankInfo` now returns an error. Before, it returned `null`.
+
 ## 2026-11-11
 
 ### Changed
