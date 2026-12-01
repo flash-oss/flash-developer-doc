@@ -250,6 +250,133 @@ mutation ($input: CreateWithdrawalInput!) {
 {% endtab %}
 {% endtabs %}
 
+{% hint style="warning" %}
+We are legally obliged to collect the actual sender and beneficiary details. Please do not send us intermediate organisation details such as exchanges, banks, gateways, etc.
+
+If it is an intermediate, see [Instructing Institutions](withdraw-funds.md#instructing-institutions) below instead.
+
+Please always send us the ultimate sender and recipient. If sending funds to yourself, please provide your own details. See the schema in [Playground](https://api.uat.flash-payments.com.au/) for other recipient details options.
+
+If sending funds from yourself, there's an option to use your company's Flash account details as sender by default. Please consider the example below.
+{% endhint %}
+
+If your company is the ultimate sender for a withdrawal, you can skip both the `senderId` (or `sender` object) and `subClientId`. In this situation, we will use your company’s Flash account as the sender for the transaction. Please note that a new sender record will not be created in this case.
+
+Please execute the following `createWithdrawal` mutation to use your company's Flash account details as sender.
+
+{% tabs %}
+{% tab title="JavaScript" %}
+```javascript
+const bodyJSON = {
+  variables: {
+    input: {
+      amount: 500, 
+      currency: "AUD",
+      externalReference: "invoice #123",
+      recipient: {
+        bsb: "802919",
+        accountNo: "123123123",
+        companyName: "Acme Pty Ltd",
+        currency: "AUD",
+        accountIdType: "BSB",
+        address: {
+          street: "1 Main St SYDNEY NSW 2000",
+          country: "AU",
+        },
+      },
+      externalId: "1234567890",
+      idempotencyKey: "0987654321",
+    },
+  }, 
+  query: ` 
+mutation ($input: CreateWithdrawalInput!) {
+  createWithdrawal(input: $input) {
+    success code message    
+    withdrawal {
+      id status amount currency
+      sender {
+        firstName lastName companyName    
+      }  
+    }
+  }
+}`,
+};
+```
+{% endtab %}
+
+{% tab title="GraphQL Query" %}
+```graphql
+ mutation($input: CreateWithdrawalInput!) {
+  createWithdrawal(input: $input) {
+    success
+    code
+    message
+    withdrawal {
+      id
+      status
+      amount
+      currency
+      sender {
+        firstName 
+        lastName 
+        companyName    
+      }
+    }
+  }
+}
+```
+{% endtab %}
+
+{% tab title="Variables" %}
+```javascript
+ { 
+    "input": {
+      "amount": 500,
+      "currency": "AUD",
+      "externalReference": "invoice #123",
+      "recipient": {
+        "bsb": "802919",
+        "accountNo": "123123123",
+        "companyName": "Acme Pty Ltd",
+        "currency": "AUD",
+        "accountIdType": "BSB",
+          "address": {
+            "street": "1 Main St SYDNEY NSW 2000",
+            "country": "AU"
+          }
+       },
+      "externalId": "1234567890",
+      "idempotencyKey": "0987654321"
+    }
+}
+```
+{% endtab %}
+
+{% tab title="Response" %}
+```javascript
+{
+  "data": {
+    "createWithdrawal": {
+      "success": true,
+      "code": "SUCCESS",
+      "message": "Withdrawal was created",
+      "withdrawal": {
+        "id": "67cb69f2ee6c254315bb1c3d",
+        "status": "INITIALISED",
+        "amount": 500,
+        "currency": "AUD",
+        "sender": {
+          "firstName": "John",
+          "lastName": "Smith",
+          "companyName": "Smith Consulting Pty Ltd"
+      }
+    }
+  }
+}
+```
+{% endtab %}
+{% endtabs %}
+
 #### Withdrawals for joint sub-clients <a href="#user-content-joint-sub-clients" id="user-content-joint-sub-clients"></a>
 
 For a [`JOINT` sub-client](../../accounts/virtual-account-numbers/create-sub-clients/joint-vans.md), you can also tell us which account holder is sending the money. Send the `sender` object together with the `subClientId`, with the `firstName` and `lastName` of that holder, the same as in `accountHolders`. We use the details we already have for that holder, so you do not need to send them again. Without `sender`, the joint sub-client itself is the sender. If `sender` does not match an account holder, no withdrawal is created and the reply has the code `ACCOUNT_HOLDER_NOT_FOUND`.
@@ -393,133 +520,6 @@ mutation ($input: CreateWithdrawalInput!) {
           "fullName": "Duncan Brian Smith and Emily Smith",
           "clientType": "JOINT"
         }
-      }
-    }
-  }
-}
-```
-{% endtab %}
-{% endtabs %}
-
-{% hint style="warning" %}
-We are legally obliged to collect the actual sender and beneficiary details. Please do not send us intermediate organisation details such as exchanges, banks, gateways, etc.
-
-If it is an intermediate, see [Instructing Institutions](withdraw-funds.md#instructing-institutions) below instead.
-
-Please always send us the ultimate sender and recipient. If sending funds to yourself, please provide your own details. See the schema in [Playground](https://api.uat.flash-payments.com.au/) for other recipient details options.
-
-If sending funds from yourself, there's an option to use your company's Flash account details as sender by default. Please consider the example below.
-{% endhint %}
-
-If your company is the ultimate sender for a withdrawal, you can skip both the `senderId` (or `sender` object) and `subClientId`. In this situation, we will use your company’s Flash account as the sender for the transaction. Please note that a new sender record will not be created in this case.
-
-Please execute the following `createWithdrawal` mutation to use your company's Flash account details as sender.
-
-{% tabs %}
-{% tab title="JavaScript" %}
-```javascript
-const bodyJSON = {
-  variables: {
-    input: {
-      amount: 500, 
-      currency: "AUD",
-      externalReference: "invoice #123",
-      recipient: {
-        bsb: "802919",
-        accountNo: "123123123",
-        companyName: "Acme Pty Ltd",
-        currency: "AUD",
-        accountIdType: "BSB",
-        address: {
-          street: "1 Main St SYDNEY NSW 2000",
-          country: "AU",
-        },
-      },
-      externalId: "1234567890",
-      idempotencyKey: "0987654321",
-    },
-  }, 
-  query: ` 
-mutation ($input: CreateWithdrawalInput!) {
-  createWithdrawal(input: $input) {
-    success code message    
-    withdrawal {
-      id status amount currency
-      sender {
-        firstName lastName companyName    
-      }  
-    }
-  }
-}`,
-};
-```
-{% endtab %}
-
-{% tab title="GraphQL Query" %}
-```graphql
- mutation($input: CreateWithdrawalInput!) {
-  createWithdrawal(input: $input) {
-    success
-    code
-    message
-    withdrawal {
-      id
-      status
-      amount
-      currency
-      sender {
-        firstName 
-        lastName 
-        companyName    
-      }
-    }
-  }
-}
-```
-{% endtab %}
-
-{% tab title="Variables" %}
-```javascript
- { 
-    "input": {
-      "amount": 500,
-      "currency": "AUD",
-      "externalReference": "invoice #123",
-      "recipient": {
-        "bsb": "802919",
-        "accountNo": "123123123",
-        "companyName": "Acme Pty Ltd",
-        "currency": "AUD",
-        "accountIdType": "BSB",
-          "address": {
-            "street": "1 Main St SYDNEY NSW 2000",
-            "country": "AU"
-          }
-       },
-      "externalId": "1234567890",
-      "idempotencyKey": "0987654321"
-    }
-}
-```
-{% endtab %}
-
-{% tab title="Response" %}
-```javascript
-{
-  "data": {
-    "createWithdrawal": {
-      "success": true,
-      "code": "SUCCESS",
-      "message": "Withdrawal was created",
-      "withdrawal": {
-        "id": "67cb69f2ee6c254315bb1c3d",
-        "status": "INITIALISED",
-        "amount": 500,
-        "currency": "AUD",
-        "sender": {
-          "firstName": "John",
-          "lastName": "Smith",
-          "companyName": "Smith Consulting Pty Ltd"
       }
     }
   }
