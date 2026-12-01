@@ -44,6 +44,12 @@ All webhook HTTP requests would be coming from these IP addresses:
 
 ### Example payloads
 
+The examples below show every field an event can carry. Fields that have no value are left out of the payload.
+
+{% hint style="info" %}
+The `subClient` object is included only when the transaction belongs to one of your sub-clients, for example a deposit into a sub-client's virtual account. A deposit into your master account has no `subClient` object. Your endpoint should still acknowledge such events with a 2xx response.
+{% endhint %}
+
 **Deposits**
 
 <details>
