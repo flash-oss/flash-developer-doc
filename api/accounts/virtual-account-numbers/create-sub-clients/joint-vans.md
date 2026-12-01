@@ -40,7 +40,7 @@ An `externalId` that one of your sub-clients already has is rejected with `DUPLI
 
 The **account name** of the joint virtual account is the full names of all holders, in the order you sent them, joined with “and”. For the example below it is `Duncan Brian Smith and Emily Smith`. A payer’s bank shows the account name when it checks the account before a payment.\
 \
-Please noe, that the name held at the bank can have up to 35 characters. If your virtual account name is longer, the bank gets the first initial and the last name of each holder instead, for example `D Smith and E Smith`, cut to 35 characters if it is still too long. `fullName` keeps the full names.
+Please note that the name held at the bank can have up to 35 characters. If the account name is longer, the bank gets the first initial and the last name of each holder instead. For example, `Duncan Brian Smith and Emily Smith and Oliver Smith` becomes `D Smith and E Smith and O Smith`. Anything still too long is cut to 35 characters. `fullName` keeps the full names.
 
 You can read the holders back at any time via the `accountHolders` field of the `SubClient` type. See [Query sub-clients](../query-sub-clients.md#query-for-a-joint-sub-client). It is an empty list for `INDIVIDUAL` and `COMPANY` sub-clients.
 
