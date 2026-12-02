@@ -24,7 +24,7 @@ Here is how it looks step by step.
 5. You would receive at least two webhook notifications - `payment_created` and `payment_complete`.
 6. Your Flash Payments AUD balance would increase accordingly.
 
-### &#x20;Funding Accounts&#x20;
+### Funding Accounts&#x20;
 
 \
 To find which foreign currency bank account you need to deposit into, please visit [FlashConnect](https://connect.uat.flash-payments.com.au/) and locate the list of supported inbound currencies and their corresponding bank account numbers. It is referred to as the **“Funding Accounts”** throughout the user interface.
@@ -213,7 +213,7 @@ query($sc: SubClientQueryInput!, $fa: FundingAccountQueryInput!) {
             "bic": "BARCGB22",
             "currency": "CNY",
             "externalReference": "210616-99999"
-          },
+          }
         ]
       }
     ]

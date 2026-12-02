@@ -105,9 +105,8 @@ query ($input: PaymentQueryInput!) {
 {% endtab %}
 
 {% tab title="Variables" %}
-```graphql
+```json
  {
-  # there are more query parameters available, see the API schema
   "input": { 
     "statuses": "CLOSED",
     "toCurrencies": ["EUR","USD"]
@@ -171,9 +170,8 @@ query($input: ID) {
 {% endtab %}
 
 {% tab title="Variables" %}
-```graphql
+```json
 {
-  # there are more query parameters available, see the API schema
   "input": "5b04c62ec0bf606bf216ae21"
 }
 ```

@@ -491,8 +491,7 @@ query($input: SubClientQueryInput!){
 {% endtab %}
 
 {% tab title="Variables" %}
-<pre class="language-graphql"><code class="lang-graphql">{   
-# more filters available, see SubClientQueryInput in API schema
+<pre class="language-json"><code class="lang-json">{   
 <strong>  "input": {
 </strong>    "clientType": "INDIVIDUAL",
     "status": "ACTIVE",

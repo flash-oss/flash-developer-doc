@@ -211,7 +211,6 @@ query($input: AmsQueryInput) {
 {% tab title="Variables" %}
 ```json
 {
-  # there are more filter parameters available, see the API schema
   "input": {
     "statuses": ["COMPLETED"],
     "minCreatedAt": "2025-03-01T00:00:00.000Z",

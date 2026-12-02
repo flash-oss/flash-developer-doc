@@ -369,6 +369,7 @@ mutation ($input: CreateWithdrawalInput!) {
           "firstName": "John",
           "lastName": "Smith",
           "companyName": "Smith Consulting Pty Ltd"
+        }
       }
     }
   }

@@ -88,7 +88,7 @@ query($input: DepositQueryInput!) {
           "clientType": "INDIVIDUAL"
         },
         "createdAt": "2021-03-18T22:24:49.096Z"
-      },
+      }
     ]
   }
 }
@@ -135,9 +135,8 @@ query($input: ID) {
 {% endtab %}
 
 {% tab title="Variables" %}
-```graphql
+```json
 {
-  # there are more query parameters available, see the API schema
   "input": "6053d4e0e3bc655e0598a742"
 }
 ```

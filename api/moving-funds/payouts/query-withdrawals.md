@@ -47,28 +47,28 @@ query($input: WithdrawalQueryInput!) {
 {% endtab %}
 
 {% tab title="Response" %}
-```javascript
+```json
 {
   "data": {
     "withdrawals": [
       {
         "id": "5b04c62ec0bf606bf216ae21",
         "recipient": {
-          "firstName": "John"
+          "firstName": "John",
           "lastName": "Smith"
         }
       },
       {
         "id": "5b04c6bfc0bf606bf216af06",
         "recipient": {
-          "firstName": "John"
+          "firstName": "John",
           "lastName": "Smith"
         }
       },
       {
         "id": "5b04c8e3c0bf606bf216b026",
         "recipient": {
-          "firstName": "John"
+          "firstName": "John",
           "lastName": "Smith"
         }
       }
@@ -114,9 +114,8 @@ query($input: WithdrawalQueryInput!) {
 {% endtab %}
 
 {% tab title="Variables" %}
-```graphql
+```json
 {    
-  # there are more query parameters available, see the API schema
   "input": {
     "statuses": "CONFIRMED",
     "maxCreatedAt": "2020-01-29"

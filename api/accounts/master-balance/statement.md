@@ -64,26 +64,22 @@ query($input: StatementQueryInput!) {
 {% endtab %}
 
 {% tab title="Response" %}
-```javascript
+```json
 {
   "data": {
-    "statement": [
-      {
-        "success": true,
-        "code": "GENERATED",
-        "message": "Statement generated",
-        "fromDate": "2023-08-27T21:00:00Z",
-        "toDate": "2023-08-28T21:00:00Z",
-        "rows": {
-          [
-            {
-              "debit": 123.45,
-              "credit": 0
-            }
-          ]
+    "statement": {
+      "success": true,
+      "code": "GENERATED",
+      "message": "Statement generated",
+      "fromDate": "2023-08-27T21:00:00Z",
+      "toDate": "2023-08-28T21:00:00Z",
+      "rows": [
+        {
+          "debit": 123.45,
+          "credit": 0
         }
-      }
-    ]
+      ]
+    }
   }
 }
 ```

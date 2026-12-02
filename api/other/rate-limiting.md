@@ -22,10 +22,10 @@ When one of the numerous limits exceeds the API typically responds with
 
     ```json
     {
-      success: false,
-      code: "TOO_MANY_REQUESTS",
-      message: "Retry after 1 min",
-      retrySecs: 59
+      "success": false,
+      "code": "TOO_MANY_REQUESTS",
+      "message": "Retry after 1 min",
+      "retrySecs": 59
     }
     ```
 

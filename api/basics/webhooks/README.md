@@ -334,7 +334,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "amount": 2000,
   "totalFee": 1,
   "currency": "AUD",
-  "statusMessage": "Awaiting manual compliance"
+  "statusMessage": "Awaiting manual compliance",
   "externalId": "12344321",
   "subClient": {
     "id": "203af01936410fd5d5e3c8f14d",
@@ -360,7 +360,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "amount": 2000,
   "totalFee": 1,
   "currency": "AUD",
-  "statusMessage": "Sent to recipient bank"
+  "statusMessage": "Sent to recipient bank",
   "externalId": "12344321",
   "subClient": {
     "id": "203af01936410fd5d5e3c8f14d",
@@ -475,7 +475,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "currency": "AUD",
   "externalId": "12344321",
   "rejectCode": "CANCELLATION_REQUESTED_BY_PARTICIPANT",
-  "rejectedAt": "2025-07-24T21:41:14.581Z"
+  "rejectedAt": "2025-07-24T21:41:14.581Z",
   "statusMessage": "The transaction is rejected upon request.",
   "subClient": {
     "id": "203af01936410fd5d5e3c8f14d",

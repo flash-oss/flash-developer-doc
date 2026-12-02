@@ -152,7 +152,7 @@ query($input: SenderQueryInput!) {
         "address": {
           "country": "US"
         }
-      },
+      }
     ]
   }
 }
