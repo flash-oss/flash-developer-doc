@@ -349,7 +349,7 @@ New the [Conversions](../fx/conversions/) feature.
 
 ### Fixed
 
-The `bankInfo` [query](https://developer.flash-payments.com/reference-data/bank-information) was not returning information about BICs and IBANs. It works now.
+The `bankInfo` [query](../compliance/bank-information.md) was not returning information about BICs and IBANs. It works now.
 
 ## 2024-10-01
 
@@ -379,13 +379,13 @@ Removed `Sender.isRipple` and `CurrencyIso3.XRP` from the GraphQL schema. These 
 
 ### Added
 
-New [static codes and standard status messages](https://developer.flash-payments.com/reference-data/rejection-codes) introduced for rejected (aka cancelled) withdrawals. When withdrawals [get cancelled](https://developer.flash-payments.com/withdrawals/withdrawal-statuses) you can clearly see why using the new `rejectCode` and `statusMessage`. Available in the `Withdrawal` type and sent to your application via the [withdrawal\_cancelled](https://developer.flash-payments.com/webhooks#withdrawal_cancelled) webhook.
+New [static codes and standard status messages](../moving-funds/payouts/rejection-codes.md) introduced for rejected (aka cancelled) withdrawals. When withdrawals [get cancelled](../moving-funds/payouts/withdrawal-statuses.md), you can clearly see why using the new `rejectCode` and `statusMessage`. Available in the `Withdrawal` type and sent to your application via the [withdrawal\_cancelled](webhooks/#withdrawal_cancelled) webhook.
 
 ## 2024-02-05
 
 ### Changed
 
-Improved [`updateRecipient`](https://developer.flash-payments.com/recipients#update-recipient) to respond with appropriate error message when trying to change the recipient's `accountIdType` which is not allowed by design.
+Improved [`updateRecipient`](../moving-funds/recipients/#update-recipient) to respond with appropriate error message when trying to change the recipient's `accountIdType` which is not allowed by design.
 
 ## 2023-11-01
 
@@ -439,7 +439,7 @@ Added [`instructingInstitution`](../moving-funds/payouts/withdraw-funds.md#instr
 ### Added
 
 * Added the `withdrawal_pending` [webhook](webhooks/). Invoked after the transaction is sent to the recipient bank for processing.
-* Added [example](https://developer.flash-fx.com/webhooks#withdrawal_pending) for the `withdrawal_pending` [webhook](webhooks/).
+* Added [example](webhooks/#withdrawal_pending) for the `withdrawal_pending` [webhook](webhooks/).
 
 ## 2023-03-03
 
@@ -454,7 +454,7 @@ Added [`instructingInstitution`](../moving-funds/payouts/withdraw-funds.md#instr
 ### Added
 
 * Fixed the `withdrawal_reviewing` [webhook](webhooks/). It was never sent before even though declared on the Flash Connect website.
-* Added [example](https://developer.flash-fx.com/webhooks#withdrawal_reviewing) for the `withdrawal_reviewing` [webhook](webhooks/).
+* Added [example](webhooks/#withdrawal_reviewing) for the `withdrawal_reviewing` [webhook](webhooks/).
 
 ## 2023-02-08
 
