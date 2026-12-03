@@ -103,7 +103,7 @@ query($input: ID) {
 
 #### Webhooks
 
-The [deposit webhooks](../../basics/webhooks/regular-webhooks.md) carry the PayID too: the `recipient` object of every `deposit_*` payload has `payid` next to `accountName`, `bsb` and `accountNo`. The field is absent for deposits paid to the BSB and account number.
+The [deposit webhooks](../../basics/webhooks/#deposit_initiated) carry the PayID too: the `recipient` object of every `deposit_*` payload has `payid` next to `accountName`, `bsb` and `accountNo`. The field is absent for deposits paid to the BSB and account number.
 
 ```javascript
 // excerpt of a deposit_cleared payload

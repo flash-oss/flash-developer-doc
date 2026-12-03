@@ -21,3 +21,5 @@ A sub-client in the `DEACTIVATED` status can be activated by you at any time, re
 
 At any point, a sub-client may be moved to `DISABLED`.\
 In this status, the sub-client is disabled and cannot be enabled by you, and contacting support is required for further information.
+
+When the status of a sub-client changes, we send a regular webhook. Its name is `subclient_` and the new status in lower case, for example `subclient_active` or `subclient_deactivated`.

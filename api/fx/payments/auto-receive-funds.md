@@ -21,7 +21,7 @@ Here is how it looks step by step.
    * The account number and **payment reference** depends on the currency and country you wish to deposit to. E.g. the EUR currency account is usually a British IBAN (starts with "GB").
 3. You, or your [Sub-client](../../accounts/virtual-account-numbers/), would deposit money to it. Make sure to submit the exact **payment reference** we told you! Otherwise, your funds will be returned.
 4. The Flash Payments would detect the account funding event and automatically create a EUR->AUD payment for you.
-5. You would receive at least two webhook notifications - `payment_created` and `payment_complete`.
+5. We send `payment_created` first and `payment_complete` last. Other payment webhooks, for example `currency_converted`, can come between them. We send them only to your regular webhooks endpoint. If the payment fails or we cancel it, you receive `payment_failed` or `payment_cancelled` instead of `payment_complete`.
 6. Your Flash Payments AUD balance would increase accordingly.
 
 ### Funding Accounts&#x20;
