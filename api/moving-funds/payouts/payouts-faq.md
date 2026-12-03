@@ -114,7 +114,7 @@ In both cases, the status goes from `CONFIRMED` to `FAILED` to `REFUNDED`, with 
 
 A return is not a new transaction. The status of the first withdrawal changes to `REFUNDED`. Thus, all the data that you need is in the withdrawal that you already have:
 
-* The `withdrawal_failed` and `withdrawal_refunded` webhooks have the same `id` that `createWithdrawal` returned, as well as your `externalId`. The `withdrawal_failed` webhook also has the `rejectCode` and the `statusMessage`. The `withdrawal_refunded` webhook includes `refundAmount`, `refundReason`, `refundedAt`, and the BSB and account number of the recipient.
+* The `withdrawal_failed` and `withdrawal_refunded` webhooks have the same `id` that `createWithdrawal` returned, as well as your `externalId`. The `withdrawal_failed` webhook also has the statusMessage. The `withdrawal_failed` and `withdrawal_refunded` webhooks do not have the `rejectCode`. Use the `withdrawal` query to get it. The `withdrawal_refunded` webhook includes `refundAmount`, `refundReason`, `refundedAt`, and the BSB and account number of the recipient.
 * The `Withdrawal` object returns `status`, `rejectCode`, `statusMessage`, `rejectedAt` and `refundedAt`. The `withdrawals` query can filter by `externalId`.
 
 We return the refunded amount to your balance automatically and keep the fee. Returns do not occur often. The usual cause is incorrect recipient details, so the usual `rejectCode` is an invalid or closed account.
@@ -148,7 +148,7 @@ We use `TECHNICAL_ISSUE` when all our automatic retries failed. We also use it w
 
 <summary><strong>Q: Which webhooks will I receive, and in what order?</strong></summary>
 
-We send webhooks if you set a `callbackUri` on the withdrawal, or if you turned on [regular webhooks](../../basics/webhooks/regular-webhooks.md) for your account. The sequence depends on the path:\
+We send webhooks if you set a `callbackUri` on the withdrawal, or if you turned on [regular webhooks](../../basics/webhooks/regular-webhooks.md) for your account. If you use both, we send each webhook to both addresses. The sequence depends on the path:\
 \
 **Automated checks pass**\
 `withdrawal_initiated` → `withdrawal_pending` → `withdrawal_completed`
@@ -159,11 +159,16 @@ We send webhooks if you set a `callbackUri` on the withdrawal, or if you turned 
 **Manual review, declined**\
 `withdrawal_initiated` → `withdrawal_reviewing` → `withdrawal_cancelled`&#x20;
 
+**Automated checks decline the payout**\
+`withdrawal_initiated` → `withdrawal_cancelled`
+
 **The recipient's bank rejects the payout**\
-`withdrawal_initiated` → `withdrawal_pending` → `withdrawal_failed` + `withdrawal_refunded`&#x20;
+`withdrawal_initiated` →(`withdrawal_reviewing`)→ `withdrawal_pending` → `withdrawal_failed` + `withdrawal_refunded`&#x20;
 
 **The recipient's bank returns the payout after confirmation**\
-`withdrawal_initiated` → (`withdrawal_reviewing`) → `withdrawal_pending` → `withdrawal_completed` → `withdrawal_failed` + `withdrawal_refunded`&#x20;
+`withdrawal_initiated` → (`withdrawal_reviewing`) → `withdrawal_pending` → `withdrawal_completed` → `withdrawal_failed` + `withdrawal_refunded` \
+\
+A webhook in brackets comes only if we review the payout. `withdrawal_failed` and `withdrawal_refunded` are two separate webhooks. In rare cases, for example after a manual action by our team, the sequence can be different. Webhooks can arrive more than once or out of order. When the status is important, read it with the [withdrawal](https://developer.flash-payments.com/moving-funds/payouts/query-withdrawals#retrieving-a-single-withdrawal) query.
 
 </details>
 
@@ -173,6 +178,6 @@ We send webhooks if you set a `callbackUri` on the withdrawal, or if you turned 
 
 <summary><strong>Q: How do I test my payout outcomes properly before going live?</strong></summary>
 
-In our UAT environment, you can simulate each result with a keyword in the `externalReference` field: a long review, a Compliance decline, an RFI, or a payout that completes and then comes back. See [Withdrawal outcomes simulation](withdrawal-outcomes-simulation.md).
+In our UAT environment, you can simulate some results with a keyword in the `externalReference` field: a payout that stops, a decline, an RFI, or a payout that the recipient bank rejects. See [Withdrawal outcomes simulation](withdrawal-outcomes-simulation.md).
 
 </details>

@@ -12,6 +12,8 @@ description: Withdrawal processing statuses
       <mark style="color:orange;">`REVIEWING`</mark>→ `PENDING`
    3. Otherwise it gets cancelled.\
       <mark style="color:orange;">`REVIEWING`</mark>→ `CANCELLED`
+   4. Our automated checks can also cancel it at once, with no review.\
+      `INITIALISED` → `CANCELLED`
 2. The transaction is sent to the recipient bank for processing.\
    `INITIALISED` → `PENDING`
 3. `PENDING` →
@@ -25,7 +27,7 @@ description: Withdrawal processing statuses
     * `PENDING` → `FAILED` → `REFUNDED` (rejected)
     * `PENDING` → `CONFIRMED` → `FAILED` → `REFUNDED`  (first accepted then later returned)
 
-    Either case results in an automatic refund. Your **balance goes up** by the withdrawal amount, Flash Payments keeps the fee. _**FINAL status.**_
+    Either case results in an automatic refund. Your **balance goes up** by the refunded amount, usually the full withdrawal amount. The `withdrawal_refunded` webhook gives it in `refundAmount`. Flash Payments keeps the fee. _**FINAL status.**_
 
 {% hint style="warning" %}
 The <mark style="color:orange;">REVIEWING</mark> is an **optional** action by Flash Payments Compliance team. Occasionally we pick some transactions for extended AML/CT review. Most transactions do not ever get into the <mark style="color:orange;">REVIEWING</mark> status.
