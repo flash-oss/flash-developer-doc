@@ -21,7 +21,7 @@ description: History of changes to this API schema
 
 ### Added
 
-New inputs and fields for [Adverse Media Search](../compliance/adverse-media-search/README.md).
+New inputs and fields for [Adverse Media Search](../compliance/adverse-media-search/).
 
 * `adverseMediaSearch` takes one `name` and an `isCompany` flag. You can also send up to 4 `akaNames` and an optional `approximateDob` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`).
 * When an article states an age that does not fit `approximateDob`, the article has `ageMismatch: true`.
@@ -53,7 +53,7 @@ New inputs and fields for [Adverse Media Search](../compliance/adverse-media-sea
 
 ### Changed
 
-The `rail` field on the `Deposit` and `Withdrawal` types now returns more specific values. Transactions that were previously reported as `NPP` are now reported as `AU_NPP` (domestic NPP) or `AU_NPP_IFTI` (international instruction over NPP), and `BECS` is now `AU_BECS`.&#x20;
+The `rail` field on the `Deposit` and `Withdrawal` types now returns more specific values. Transactions that were previously reported as `NPP` are now reported as `AU_NPP` (domestic NPP) or `AU_NPP_IFTI` (international instruction over NPP), and `BECS` is now `AU_BECS`.
 
 The `NPP` and `BECS` values of the `Rail` enum are deprecated and are no longer returned.
 
@@ -106,7 +106,7 @@ Optional for now and accepted for `company` sub-clients only. Existing integrati
 
 ### Added
 
-New optional `orgType` field on the [createSubClient](../accounts/virtual-account-numbers/create-sub-clients/) mutation and the `SubClient` type. \
+New optional `orgType` field on the [createSubClient](../accounts/virtual-account-numbers/create-sub-clients/) mutation and the `SubClient` type.\
 You can now specify the legal structure of a `company` type sub-client: `COMPANY`, `TRUST`, `PARTNERSHIP` or `SOLE_TRADER`. Existing integrations are unaffected: omitting `orgType` behaves exactly as before.
 
 ## 2026-09-08
@@ -200,13 +200,13 @@ New `rail` and `railService` properties to `Withdrawal` and `Deposit` payloads. 
 
 ### Added
 
-New `currnecy` property to the `StatementQueryInput`, which allows you to retrieve any currency balance, not just the default `AUD`.
+New `currency` property to the `StatementQueryInput`, which allows you to retrieve any currency balance, not just the default `AUD`.
 
 ## 2026-02-26
 
 ### Added
 
-New `eventScheduledAt` property to all [webhook](webhooks/) payloads.
+New `eventScheduledAt` property to all [regular webhook](webhooks/regular-webhooks.md) payloads.
 
 ## 2025-12-31
 

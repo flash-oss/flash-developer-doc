@@ -4,7 +4,7 @@ description: How to secure your callback endpoints
 
 # Ad hoc webhooks
 
-When [sending a payment](../../fx/payments/send-funds.md), [creating a local withdrawal](../../moving-funds/payouts/withdraw-funds.md) or [ordering a conversion](../../fx/conversions/) you can provide us a webhook (callback) URI - `callbackUri`. We will call it when a payment or withdrawal status changes.
+When [sending a payment](../../fx/payments/send-funds.md), [creating a local withdrawal](../../moving-funds/payouts/withdraw-funds.md) or [ordering a conversion](../../fx/conversions/) you can provide us a webhook (callback) URI - `callbackUri`. We call it when the status of the payment, withdrawal or conversion changes. If your endpoint does not reply with a 2xx status, we try again after 1, 6 and 60 seconds. Then we stop.
 
 We recommend API clients to generate and add `?signature=ASecretPerPaymentKey` query to your `callbackUri` to make sure it's Flash Payments calling your webhook endpoint. For example:
 
@@ -35,7 +35,7 @@ function generateSignature(string) {
   return require("node:crypto")
     .createHmac("sha256", secret) // your secret key
     .update(string)
-    .digest("base64");
+    .digest("hex"); // Base64 can contain "+", and a URL query reads "+" as a space
 }
 
 const signature = generateSignature(stringIdFromMyDatabase);

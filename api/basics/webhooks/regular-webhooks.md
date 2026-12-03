@@ -18,11 +18,11 @@ Each time a transaction event happens, we will send a HTTP POST request to your 
 
 **Acknowledging request**
 
-To acknowledge the receipt of the event, your endpoint must return 2xx HTTP status code. All other response codes, including 3xx codes, indicate that you did not receive the event.
+To acknowledge the receipt of the event, your endpoint must return 2xx HTTP status code. All other response codes indicate that you did not receive the event.
 
 If we do not receive 2xx HTTP status code, we will make up to 3 more request attempts. There is 6, 60 and 600 seconds delay between each delivery attempt respectively. If all request attempts fail, we mark webhook request as failed and will no longer try to deliver it.
 
-Each webhook request has a `flashfx-request-id` header with a string that uniquely identifies a webhook event. For example, if there are multiple delivery attempts for the webhook event, each request will hold the same `flashfx-request-id`. This can be used to check if the webhook event was already processed by your application.
+Each webhook request has a flashfx-request-id header with a string that uniquely identifies a webhook event for this endpoint. For example, if there are multiple delivery attempts for the webhook event, each request will hold the same `flashfx-request-id`. This can be used to check if the webhook event was already processed by your application.
 
 We advise that you acknowledge webhook request as early as possible.
 
@@ -33,7 +33,7 @@ To ensure that webhook was sent by Flash Payments and not a third party, we incl
 Before you can verify a signature, you need to retrieve your endpoint’s secret from webhook settings in the [FlashConnect](https://connect.uat.flash-payments.com.au/). Each registered endpoint has a unique secret that is used to sign a payload delivered to you on each event. Steps to verify signature:
 
 1. Extract signature from the request header
-2. Compute HMAC with SHA256 function. Use your endpoint secret as key and JSON payload string as a message.
+2. Compute HMAC with SHA256 function. Use your endpoint secret as key and the raw request body as a message. Use the body exactly as you receive it, before you parse it. Encode the result in Base64.
 3. Compare signature in the header to the computed signature.
 
 Here is a Node.js pseudo code to generate and compare signatures
@@ -51,27 +51,31 @@ function generateSignature(string) {
 And verifying signature
 
 ```javascript
+// Use express.raw(), not express.json(). We sign the exact bytes of the request body.
+app.post("/my-webhook-endpoint", express.raw({ type: "application/json" }), myCallbackEndpointHandler);
+
 function myCallbackEndpointHandler(req, res) {
   const signature = req.headers["flashfx-signature"];
-  const payload = req.body;
-  
+  const payload = req.body; // a Buffer with the raw request body
+
   if (generateSignature(payload) !== signature) {
     console.error("Security warning! Webhook endpoint received bad data", req);
     res.sendStatus(500);
     return;
   }
-  
+
+  const event = JSON.parse(payload);
   // proceed with the webhook processing
 }
 ```
 
 **Testing your endpoint**
 
-To make sure your webhook endpoint is setup correctly, you can make a test HTTP request from the [FlashConnect](https://connect.uat.flash-payments.com.au/) webhook settings. Click the **"Send Test”** button. You should receive a dummy request, which will need to be acknowledged the same way as your real webhook requests.
+To make sure your webhook endpoint is setup correctly, you can make a test HTTP request from the [FlashConnect](https://connect.uat.flash-payments.com.au/) webhook settings. Click the "**Send Test"** button. You should receive a dummy request, which will need to be acknowledged the same way as your real webhook requests.
 
 Then go to the history of the webhook requests and find the test request and response there.
 
 ### Subscribing to the events
 
-Webhook requests come with event data. You can see all available event types in the [FlashConnect ](https://connect.uat.flash-payments.com.au/)settings. To subscribe, select which events you would like to receive and specify your endpoint. Please note, your endpoint must adhere to the HTTPS protocol for security reasons.
+Webhook requests come with event data. You can see all available event types in the [FlashConnect](https://connect.uat.flash-payments.com.au/) settings. To subscribe, select which events you would like to receive and specify your endpoint. Please note, your endpoint must adhere to the HTTPS protocol for security reasons.
 
