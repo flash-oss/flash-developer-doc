@@ -4,7 +4,7 @@ description: Two types of the webhooks
 
 # Webhooks
 
-The primary triggers for all webhooks are **status** changes in payments, withdrawals, deposits, or conversions. For example, a webhook is sent when a withdrawal status changes from `PENDING` to `CONFIRMED`.
+The primary triggers for all webhooks are **status** changes, for example in payments, withdrawals, deposits, conversions, sub-clients, Adverse Media Search requests and RFIs. For example, a webhook is sent when a withdrawal status changes from `PENDING` to `CONFIRMED`.
 
 The **sequence of events** depends on how the transaction progresses, see [Withdrawal statuses](../../moving-funds/payouts/withdrawal-statuses.md). For example, `withdrawal_refunded` can arrive with or without a preceding `withdrawal_completed`.
 
@@ -16,24 +16,26 @@ There are two types of webhooks in Flash Payments.
   * You can receive webhooks when a deposit lands to your Virtual Account Number (VAN).
 * [Ad hoc webhooks](adhoc-webhooks.md) - you would need to provide a callback URL per each payment/withdrawal/conversion while creating them.
 
-The webhooks HTTP POST calls will follow all the [standard HTTP redirects](https://developer.mozilla.org/en-US/docs/Web/HTTP/Redirections) (3XX codes).
+Give us the final URL of your endpoint. Do not redirect webhook requests. After a 301, 302 or 303 redirect, the request arrives as a GET without the event. For [regular webhooks](regular-webhooks.md), the URL must resolve to a public IPv4 address.
 
 ### Security
 
 #### Cryptographic signature
 
-All webhook HTTP requests carry a cryptographic signature. [Ad hoc](adhoc-webhooks.md) and [regular webhooks](regular-webhooks.md) do it slightly different though.
+[Regular webhooks](regular-webhooks.md) carry a cryptographic signature in the `flashfx-signature` header. [Ad hoc webhooks](adhoc-webhooks.md) have no signature from us. You can add your own signature to the `callbackUri`.
 
 #### Headers
 
-Each request will contain at least these 4 headers:
+Each [regular webhook](regular-webhooks.md) request contains at least these 4 headers:
 
 ```
 content-type: application/json
 user-agent: FlashFX
-flashfx-request-id: [A unique ID of this particuar event]
+flashfx-request-id: [A unique ID of this event for this endpoint. Each retry has the same ID.]
 flashfx-signature: [The cryptographic signature]
 ```
+
+An [ad hoc webhook](adhoc-webhooks.md) request has only the `content-type` and `user-agent` headers.
 
 #### Flash Payments webhook request IP address
 
@@ -42,13 +44,17 @@ All webhook HTTP requests would be coming from these IP addresses:
 * UAT environment: `52.64.185.170` and `13.210.129.208`
 * Production environment: `52.62.138.234` and `52.65.3.195`
 
+#### Rules for your endpoint
+
+* Reply with a 2xx status to every event that you receive, also to events that you do not use. For any other reply, we send the event again. When all attempts fail, the event is not delivered.
+* Do not make your code fail when a field is missing. For example, a deposit into your master account has no `subClient`, and `totalFee` can be left out when the fee is 0.
+* Ignore fields and events that you do not know. We can add new ones.
+* The same event can arrive more than once. Use the `flashfx-request-id` header of a [regular webhook](regular-webhooks.md) to find repeats.
+* Events can arrive out of order. When the status is important, read it with the API, for example with the `withdrawal` query.
+
 ### Example payloads
 
-The examples below show every field an event can carry. Fields that have no value are left out of the payload.
-
-{% hint style="info" %}
-The `subClient` object is included only when the transaction belongs to one of your sub-clients, for example a deposit into a sub-client's virtual account. A deposit into your master account has no `subClient` object. Your endpoint should still acknowledge such events with a 2xx response.
-{% endhint %}
+The examples below show the fields that an event can carry. Fields that have no value, for example an empty list, are left out. [Ad hoc webhooks](adhoc-webhooks.md) have no `eventScheduledAt`.
 
 **Deposits**
 
@@ -65,7 +71,6 @@ The `subClient` object is included only when the transaction belongs to one of y
   "currency": "AUD",
   "externalReference": "2233445566",
   "clearedAt": "2026-03-03T03:25:12.792Z",
-  "statusMessage": "Deposit initiated",
   "recipient": {
     "accountName": "ACME Inc",
     "accountNo": "1839394",
@@ -104,7 +109,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "currency": "AUD",
   "externalReference": "2233445566",
   "clearedAt": "2026-03-03T03:25:12.792Z",
-  "statusMessage": "Awaiting manual compliance",
+  "statusMessage": "Deposit is in manual compliance review",
   "recipient": {
     "accountName": "ACME Inc",
     "accountNo": "1839394",
@@ -143,7 +148,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "currency": "AUD",
   "externalReference": "2233445566",
   "clearedAt": "2026-03-03T03:25:12.792Z",
-  "statusMessage": "Deposit cleared",
+  "statusMessage": "Transaction Confirmed",
   "recipient": {
     "accountName": "ACME Inc",
     "accountNo": "1839394",
@@ -183,7 +188,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "currency": "AUD",
   "externalReference": "2233445566",
   "clearedAt": "2026-03-03T03:25:12.792Z",
-  "statusMessage": "Cancelled by: john@example.com : ",
+  "statusMessage": "The transaction is rejected as it doesn't meet our compliance requirements.",
   "recipient": {
     "accountName": "ACME Inc",
     "accountNo": "1839394",
@@ -224,8 +229,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "currency": "AUD",
   "externalReference": "2233445566",
   "refundReason": "Client refund request",
-  "statusMessage": "Deposit refunded",
-  "refundedAt": "2026-03-03T03:28:43.936Z",
+  "statusMessage": "Deposit sent back to the origin account",
   "clearedAt": "2026-03-03T03:25:12.792Z",
   "recipient": {
     "accountName": "ACME Inc",
@@ -334,7 +338,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "amount": 2000,
   "totalFee": 1,
   "currency": "AUD",
-  "statusMessage": "Awaiting manual compliance",
+  "statusMessage": "Payout is in manual compliance review",
   "externalId": "12344321",
   "subClient": {
     "id": "203af01936410fd5d5e3c8f14d",
@@ -360,7 +364,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "amount": 2000,
   "totalFee": 1,
   "currency": "AUD",
-  "statusMessage": "Sent to recipient bank",
+  "statusMessage": "Payout is being processed",
   "externalId": "12344321",
   "subClient": {
     "id": "203af01936410fd5d5e3c8f14d",
@@ -441,7 +445,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "currency": "AUD",
   "externalId": "12344321",
   "refundReason": "No account or incorrect account number",
-  "statusMessage": "Payout reversal",
+  "statusMessage": "No account or incorrect account number",
   "refundedAt": "2026-03-04T15:21:11.920Z",
   "<a data-footnote-ref href="#user-content-fn-1">clearedAt</a>": "2026-03-03T03:25:12.792Z",
   "recipient": {
@@ -791,7 +795,7 @@ The `subClient` object is included only when the transaction belongs to one of y
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "695257f8c8754a74ad671c48",
   "fullName": "John Doe",
-  "status": "DEACTIVATED",
+  "status": "DISABLED",
   "externalId": "123456789"
 }
 ```
@@ -880,10 +884,8 @@ The `subClient` object is included only when the transaction belongs to one of y
   "eventScheduledAt": "2026-05-28T09:00:01.115Z",
   "id": "61f3a2c8d1e9b7a4c5d6e7f8",
   "statusMessage": "We are waiting for your replies",
-  "deadline": "2026-06-04T09:00:00.000Z",
-  "depositIds": [],
+  "deadline": "2026-06-09",
   "withdrawalIds": ["61f3a2c8d1e9b7a4c5d6e7aa"],
-  "paymentIds": [],
   "createdAt": "2026-05-28T09:00:00.000Z",
   "updatedAt": "2026-05-28T09:00:00.000Z"
 }
@@ -901,10 +903,8 @@ The `subClient` object is included only when the transaction belongs to one of y
   "eventScheduledAt": "2026-05-28T11:42:13.512Z",
   "id": "61f3a2c8d1e9b7a4c5d6e7f8",
   "statusMessage": "We are assessing the information you provided",
-  "deadline": "2026-06-04T09:00:00.000Z",
-  "depositIds": [],
+  "deadline": "2026-06-09",
   "withdrawalIds": ["61f3a2c8d1e9b7a4c5d6e7aa"],
-  "paymentIds": [],
   "createdAt": "2026-05-28T09:00:00.000Z",
   "updatedAt": "2026-05-28T11:42:13.512Z"
 }
@@ -921,11 +921,9 @@ The `subClient` object is included only when the transaction belongs to one of y
   "event": "rfi_closed",
   "eventScheduledAt": "2026-05-29T02:10:44.901Z",
   "id": "61f3a2c8d1e9b7a4c5d6e7f8",
-  "statusMessage": "We assessed the information you provided",
-  "deadline": "2026-06-04T09:00:00.000Z",
-  "depositIds": [],
+  "statusMessage": "This request is now closed and no longer needs a response",
+  "deadline": "2026-06-09",
   "withdrawalIds": ["61f3a2c8d1e9b7a4c5d6e7aa"],
-  "paymentIds": [],
   "createdAt": "2026-05-28T09:00:00.000Z",
   "updatedAt": "2026-05-29T02:10:44.890Z"
 }
@@ -943,10 +941,8 @@ The `subClient` object is included only when the transaction belongs to one of y
   "eventScheduledAt": "2026-05-28T14:05:09.220Z",
   "id": "61f3a2c8d1e9b7a4c5d6e7f8",
   "statusMessage": "This request has been withdrawn and no longer needs a response",
-  "deadline": "2026-06-04T09:00:00.000Z",
-  "depositIds": [],
+  "deadline": "2026-06-09",
   "withdrawalIds": ["61f3a2c8d1e9b7a4c5d6e7aa"],
-  "paymentIds": [],
   "createdAt": "2026-05-28T09:00:00.000Z",
   "updatedAt": "2026-05-28T14:05:09.210Z"
 }
@@ -954,4 +950,4 @@ The `subClient` object is included only when the transaction belongs to one of y
 
 </details>
 
-[^1]: Please note that the `clearedAt` field is resent only when the withdrawal had `CONFIRMED` status before being refunded.
+[^1]: The `clearedAt` field is present only when the withdrawal had the `CONFIRMED` status before the refund.

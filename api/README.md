@@ -68,7 +68,7 @@ You can't reset your own password until we verify your identity.
 
 The [FlashConnect](https://connect.uat.flash-payments.com.au/login) interface supports Google and One-Time-Password logins.
 
-Webhooks have cryptographic signatures.
+[Regular webhooks](basics/webhooks/regular-webhooks.md) have cryptographic signatures.
 
 IP address whitelisting feature is available from FlashConnect interface allowing login to our APIs from only preapproved addresses that you specify.
 
