@@ -531,10 +531,10 @@ mutation ($input: CreateWithdrawalInput!) {
 
 ### Instructing Institutions
 
-An instructing institution is another financial institution that instructed you to make this withdrawal. Send it whenever you make the withdrawal on behalf of such an institution. See [Institutions](../institutions.md) for how to create, update and query them.
+An 'instructing institution' is another payment agent that instructed you to make this withdrawal. Send it whenever you make the withdrawal on behalf of such an institution. See [Institutions](../institutions.md) for how to create, update and query them.
 
 {% hint style="info" %}
-An instructing institution can be identified by its `bic` or its `lei`. Please add at least one of them to every institution you use. See [BIC and LEI](../institutions.md#user-content-bic-and-lei).&#x20;
+An instructing institution can be identified by its `bic` or its `lei`. Please add at least one of them to every institution you use. See [BIC and LEI](../institutions.md#user-content-bic-and-lei).
 {% endhint %}
 
 #### Using existing institutions `instructingInstitutionId`

@@ -6,9 +6,9 @@ description: Create, update and query the institutions that instruct your withdr
 
 ### What an Instructing Institution is <a href="#user-content-what-an-institution-is" id="user-content-what-an-institution-is"></a>
 
-An instructing institution is another financial institution that instructed you to make a withdrawal. We record it for compliance reporting in Australia. It is not the sender of the money.
+An 'instructing institution' is another payment agent that instructed you to make a withdrawal or open a virtual account (VAN). We record it for compliance reporting in Australia. It is not the ultimate sender of the money.
 
-If nobody instructed you, do not send an institution. We then use your own company details for compliance and auditing.
+If nobody instructed you then do not provide the field.
 
 <br>
 
@@ -17,7 +17,7 @@ If nobody instructed you, do not send an institution. We then use your own compa
 You use an institution in two places:
 
 * `createWithdrawal`, in `instructingInstitutionId` or `instructingInstitution`. See [Withdraw funds](payouts/withdraw-funds.md).
-* `createSubClient`, in the same two fields, when you create a virtual account on behalf of another financial institution. See [Create sub-clients](../accounts/virtual-account-numbers/create-sub-clients/).
+* `createSubClient`, in the same two fields, when you create a VAN on behalf of another payment agent. See [Create sub-clients](../accounts/virtual-account-numbers/create-sub-clients/).
 
 ### BIC and LEI <a href="#user-content-bic-and-lei" id="user-content-bic-and-lei"></a>
 
