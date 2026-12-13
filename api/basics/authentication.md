@@ -22,7 +22,11 @@ Tip: Use this handy website to parse the token contents: [jwt.io](https://jwt.io
 The token lifetime is **24 hours** at this time. We might change this value in the future. The `exp` claim in the token is authoritative: the token is rejected as soon as that time passes, and only the `logout` mutation can invalidate it earlier.
 
 {% hint style="warning" %}
-Warning! You can't log in more than once per second. This limit is in place to maintain platform stability.
+Log in once and reuse the token until it expires. Do not log in before every API call.
+
+* A token stays valid until its `exp` time. A new login does not cancel earlier tokens, so several processes can share one token or each keep their own.
+* Get a new token a few minutes before `exp`, or when a call returns the `UNAUTHENTICATED` error.
+* Only one login per second is accepted for one API user. A second login in the same second returns `success: false` with the code `TOO_OFTEN` and counts as a failed login. Too many failed logins from one IP address block all logins from that address for 24 hours.
 {% endhint %}
 
 To be more future-proof, it is recommended to parse the token payload and compare current time to the token's expiration time. JavaScript code:
