@@ -6,10 +6,6 @@ description: One virtual account for two to five people who hold it together
 
 A joint sub-client is one virtual account that two to five people hold together, for example a married couple. We identify every person.
 
-{% hint style="warning" %}
-Joint sub-clients are currently available in the UAT environment. In production, `createSubClient` with `clientType: JOINT` returns `NOT_SUPPORTED` until we switch the feature on. Please follow the announcements in the [API change log](../../../basics/api-change-log.md).
-{% endhint %}
-
 ### Creating a joint sub-client
 
 Send `clientType: JOINT` and the details in `accountHolders`. Each entry describes one account holder. Follow these rules:
@@ -17,7 +13,8 @@ Send `clientType: JOINT` and the details in `accountHolders`. Each entry describ
 * Send two to five account holders. The order matters: the first holder becomes the `primaryContact` of the sub-client.
 * Put the personal details in `accountHolders` only. Leave out the top-level `firstName`, `middleName`, `lastName`, `email`, `mobile`, `dob` and `idDoc`.
 * Leave out `legalName`, `tradingAsName`, `businessNumber`, `orgType` and `principals`. A `JOINT` sub-client is for people, not for a business. We set `legalName` ourselves. It is the account name.
-* Send one `address` for the sub-client, at the top level. We record it as one residential address for all holders.
+* Send an `address` for each account holder, inside `accountHolders`. It is the residential address of that holder.
+* Also send the top-level `address`. It is the address of the account.
 * `externalId`, `instructingInstitutionId` and `postalAddress` work as for every other sub-client.
 
 A trust or a partnership that two people run is a `COMPANY` sub-client with `orgType` set to `TRUST` or `PARTNERSHIP`, and the trustees or partners are its [principals](principals.md).
@@ -81,6 +78,14 @@ const bodyJSON = {
             expiryDate: "2030-12-12",
             country: "AU",
           },
+          address: {
+            building: "25",
+            street: "Moore St",
+            suburb: "Waterloo",
+            state: "NSW",
+            postcode: "2017",
+            country: "AU",
+          },
         },
         {
           firstName: "Emily",
@@ -94,6 +99,14 @@ const bodyJSON = {
             issuer: "Service NSW",
             issueDate: "2022-06-01",
             expiryDate: "2027-06-01",
+            country: "AU",
+          },
+          address: {
+            building: "25",
+            street: "Moore St",
+            suburb: "Waterloo",
+            state: "NSW",
+            postcode: "2017",
             country: "AU",
           },
         },
@@ -159,7 +172,7 @@ mutation($input: CreateSubClientInput!) {
         email
         mobile
         dob
-        # idDoc { type docNumber issuer issueDate expiryDate country } is available too
+        # idDoc { type docNumber issuer issueDate expiryDate country } and address { building street suburb state postcode country } are available too
       }
       address {
         country
@@ -194,6 +207,14 @@ mutation($input: CreateSubClientInput!) {
           "issueDate": "2020-12-12",
           "expiryDate": "2030-12-12",
           "country": "AU"
+        },
+        "address": {
+          "building": "25",
+          "street": "Moore St",
+          "suburb": "Waterloo",
+          "state": "NSW",
+          "postcode": "2017",
+          "country": "AU"
         }
       },
       {
@@ -208,6 +229,14 @@ mutation($input: CreateSubClientInput!) {
           "issuer": "Service NSW",
           "issueDate": "2022-06-01",
           "expiryDate": "2027-06-01",
+          "country": "AU"
+        },
+        "address": {
+          "building": "25",
+          "street": "Moore St",
+          "suburb": "Waterloo",
+          "state": "NSW",
+          "postcode": "2017",
           "country": "AU"
         }
       }
@@ -278,18 +307,3 @@ mutation($input: CreateSubClientInput!) {
 ```
 {% endtab %}
 {% endtabs %}
-
-In production, until the feature is switched on, the same request returns:
-
-```json
-{
-  "data": {
-    "createSubClient": {
-      "success": false,
-      "code": "NOT_SUPPORTED",
-      "message": "Joint sub-clients are not available yet",
-      "subClient": null
-    }
-  }
-}
-```
