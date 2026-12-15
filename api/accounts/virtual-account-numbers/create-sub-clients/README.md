@@ -46,8 +46,8 @@ Please add all possible precautions, processes, staff training, warning messages
 Please follow our latest requirements for the proper sub-client data submission:
 
 1. Provide proper `firstName`, `middleName` and `lastName`. An accurate `middleName` is essential for account name matching on the New Payments Platform (NPP).
-2. Provide proper `mobile` number
-3. Provide proper `dob.` **The person must be 18 or over.** Sub-clients aged 65 or over are subject to additional compliance review
+2. Provide proper `mobile` number.
+3. Provide proper `dob`. **The person must be 18 or over.** Sub-clients **aged 65 or over** are subject to additional compliance review.
 4. Provide proper residential `address` including unit and street number. The sub-client address should correspond to your approved use case from the contract agreement. By default, you can only create local Australian sub-clients with an adequate `address.street` field provided. **Any non-Australian entities will undergo extended due diligence based on their location and industry relevance for Flash Payments.**  &#x20;
 5. Provide proper `idDoc` (`type`, `docNumber`, `issuer` (optional), `issueDate` (optional), `expiryDate` (optional) and `country`) based on the sub-client contact person’s address. For Australian residents, either a driver licence or a passport is accepted. For non-Australian residents, only a passport is accepted as a document type.
 6. Sometimes, we ask our partners to provide “instructing institution” information, but only if you are creating this VAN on behalf of another payment agent. More about institutions [here](../../../moving-funds/institutions.md). You may provide the ID of the already created institution via the field `instructingInstitutionId` or as a full object via the `instructingInstitution` field.

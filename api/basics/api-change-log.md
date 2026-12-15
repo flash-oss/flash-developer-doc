@@ -8,7 +8,7 @@ description: History of changes to this API schema
 
 ### Added
 
-* New `JOINT` value for `clientType` on the `createSubClient` mutation: one virtual account that two to five people hold together. Send the people in the new `accountHolders` input. See Joint VANs.
+* New `JOINT` value for `clientType` on the `createSubClient` mutation: one virtual account that two to five people hold together. Send the people in the new `accountHolders` input. See [Joint VANs](../accounts/virtual-account-numbers/create-sub-clients/joint-vans.md).
 * New `accountHolders` field on the `SubClient` type. It is an empty list unless `clientType` is `JOINT`.
 * In a payment or a withdrawal for a `JOINT` sub-client, `sender` together with `subClientId` selects the account holder who sends the money. New codes: `ACCOUNT_HOLDER_NOT_FOUND` and `MULTIPLE_ACCOUNT_HOLDERS`. See [Withdraw funds](../moving-funds/payouts/withdraw-funds.md).
 
