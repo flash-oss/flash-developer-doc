@@ -33,7 +33,7 @@ To be more future-proof, it is recommended to parse the token payload and compar
 
 ```javascript
 const seconds = JSON.parse(Buffer.from(token.split(".")[1], "base64url")).exp;
-if (Date.now() >= seconds*1000) {
+if (Date.now() >= (seconds - 300) * 1000) {
   // get new token
 }
 ```
