@@ -12,6 +12,10 @@ description: History of changes to this API schema
 * New `accountHolders` field on the `SubClient` type. It is an empty list unless `clientType` is `JOINT`.
 * In a payment or a withdrawal for a `JOINT` sub-client, `sender` together with `subClientId` selects the account holder who sends the money. New codes: `ACCOUNT_HOLDER_NOT_FOUND` and `MULTIPLE_ACCOUNT_HOLDERS`. See [Withdraw funds](../moving-funds/payouts/withdraw-funds.md).
 
+### Changed
+
+* `companyName` of a sender is now `null` when the sender is an `INDIVIDUAL` or `JOINT` sub-client. Before, it returned the account name.
+
 ## 2026-12-02
 
 ### Added
