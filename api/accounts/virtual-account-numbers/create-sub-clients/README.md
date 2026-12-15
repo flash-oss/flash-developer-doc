@@ -53,7 +53,7 @@ Please follow our latest requirements for the proper sub-client data submission:
 6. Sometimes, we ask our partners to provide “instructing institution” information, but only if you are creating this VAN on behalf of another payment agent. More about institutions [here](../../../moving-funds/institutions.md). You may provide the ID of the already created institution via the field `instructingInstitutionId` or as a full object via the `instructingInstitution` field.
 {% endhint %}
 
-The same rules apply to the company contact person and to every account holder of a joint sub-client. The only difference: for a company, `address` can be the company address.
+The same rules apply to the company contact person and to every account holder of a joint sub-client. The only difference: for a company, `address` can be the company address. For a joint sub-client, each account holder has their own `address`.
 
 To create a sub-client, you need to execute the `createSubClient` mutation as below. You can find the description of each field in the GraphQL API schema.
 

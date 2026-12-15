@@ -194,7 +194,7 @@ query($id: ID!, $input: FundingAccountQueryInput!) {
 
 #### Query for a joint sub-client
 
-`accountHolders` returns every holder with their contact details and `idDoc`. The first holder is also the `primaryContact`. `fullName` is the account name.
+`accountHolders` returns every holder with their contact details, `idDoc` and residential `address`. The first holder is also the `primaryContact`. `fullName` is the account name.
 
 {% tabs %}
 {% tab title="JavaScript" %}
