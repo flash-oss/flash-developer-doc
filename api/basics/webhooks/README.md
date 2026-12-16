@@ -508,7 +508,8 @@ The examples below show the fields that an event can carry. Fields that have no 
   "fromCurrency": "AUD",
   "toAmount": 411.04,
   "toCurrency": "EUR",
-  "externalId": "12344321"
+  "externalId": "12344321",
+  "externalReference": "Invoice 123"
 }
 ```
 
@@ -527,7 +528,8 @@ The examples below show the fields that an event can carry. Fields that have no 
   "fromCurrency": "AUD",
   "toAmount": 411.04,
   "toCurrency": "EUR",
-  "externalId": "12344321"
+  "externalId": "12344321",
+  "externalReference": "Invoice 123"
 }
 ```
 
@@ -546,7 +548,8 @@ The examples below show the fields that an event can carry. Fields that have no 
   "fromCurrency": "AUD",
   "toAmount": 411.04,
   "toCurrency": "EUR",
-  "externalId": "12344321"
+  "externalId": "12344321",
+  "externalReference": "Invoice 123"
 }
 ```
 
@@ -565,7 +568,8 @@ The examples below show the fields that an event can carry. Fields that have no 
   "fromCurrency": "AUD",
   "toAmount": 411.04,
   "toCurrency": "EUR",
-  "externalId": "12344321"
+  "externalId": "12344321",
+  "externalReference": "Invoice 123"
 }
 ```
 
@@ -584,6 +588,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "fromCurrency": "EUR",
   "toAmount": 2501.94,
   "toCurrency": "AUD",
+  "externalReference": "Invoice 123",
   "subClient": {
     "id": "203af01936410fd5d5e3c8f14d",
     "fullName": "ACME Inc",
