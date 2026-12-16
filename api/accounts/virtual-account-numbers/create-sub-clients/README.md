@@ -3,11 +3,11 @@
 There are three types of sub-clients. Tell us which one you create in `clientType`:
 
 * `INDIVIDUAL` - one person
-* `COMPANY` - a business or other organisation. Send its `legalName` and a contact person. [Principals](principals.md) are optional for now.
+* `COMPANY` - a business or other organisation. Send its `legalName`, a contact person and its [Principals](principals.md).
 * `JOINT` - one account held by two to five people. Send each person's details in `accountHolders`. See [Joint VANs](joint-vans.md).
 
 {% hint style="warning" %}
-Send `clientType` with every new sub-client. It is optional for now and will become required. We will announce it in the [API change log](../../../basics/api-change-log.md). Currently, if you leave `clientType` out, we create a `COMPANY` when `legalName` is sent, and an `INDIVIDUAL` otherwise.
+Send `clientType` with every new sub-client. It is optional. If you leave `clientType` out, we create a `COMPANY` when `legalName` is sent, and an `INDIVIDUAL` otherwise.
 {% endhint %}
 
 Every `COMPANY` sub-client needs one contact person, ideally a company director or someone in a similar role. A company sub-client also needs these details:
@@ -15,7 +15,7 @@ Every `COMPANY` sub-client needs one contact person, ideally a company director 
 * `legalName` - company legal name (required for a company)
 * `orgType` - the legal structure of the company. Optional: `COMPANY`, `TRUST`, `PARTNERSHIP` or `SOLE_TRADER`
 * `businessNumber` - company business number (e.g. ABN in Australia). Required for a `COMPANY` or `PARTNERSHIP`, and whenever `orgType` is not sent. Optional for a `TRUST` or `SOLE_TRADER`.
-* `principals` - the people who own or control the company. Optional for now, see [Principals](principals.md)
+* `principals` - the people who own or control the company. Required since 1 December 2026, see [Principals](principals.md)
 
 When `clientType` is `COMPANY`, `legalName` is required. When `clientType` is `INDIVIDUAL` or `JOINT`, leave out `legalName`, `tradingAsName`, `businessNumber`, `orgType` and `principals`.
 

@@ -4,9 +4,9 @@ description: How to secure your callback endpoints
 
 # Ad hoc webhooks
 
-When [sending a payment](../../fx/payments/send-funds.md), [creating a local withdrawal](../../moving-funds/payouts/withdraw-funds.md) or [ordering a conversion](../../fx/conversions/) you can provide us a webhook (callback) URI - `callbackUri`. We call it when the status of the payment, withdrawal or conversion changes. If your endpoint does not reply with a 2xx status, we try again after 1, 6 and 60 seconds. Then we stop.
+When [sending a payment](../../fx/payments/send-funds.md), [creating a local withdrawal](../../moving-funds/payouts/withdraw-funds.md) or [ordering a conversion](../../fx/conversions/) you can provide us a webhook (callback) URI - `callbackUri`. We call it when the status of the payment, withdrawal or conversion changes. If your endpoint does not reply with a 2xx status, we try again after **6, 60 and 600 seconds, like regular webhooks**. Then we stop.
 
-We recommend API clients to generate and add `?signature=ASecretPerPaymentKey` query to your `callbackUri` to make sure it's Flash Payments calling your webhook endpoint. For example:
+Optionally, you can also generate and add your own `?signature=ASecretPerPaymentKey` query to your `callbackUri` to make sure it's Flash Payments calling your webhook endpoint. For example:
 
 ```
 https://my-webhooks.example.com/flash-payments?signature=oZaDlmfXbdXSKCnuWrvos2ImVBFX2Ru5
@@ -14,7 +14,22 @@ https://my-webhooks.example.com/flash-payments?signature=oZaDlmfXbdXSKCnuWrvos2I
 
 To avoid storing the signatures in a database we recommend generating them on the fly using a strong hash function or any kind of cryptography.
 
-## Example
+### Signature and headers
+
+Every call to your `callbackUri` carries the same headers as a regular webhook:
+
+| Header               | Description                                                                                   |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `flashfx-signature`  | HMAC-SHA256 of the raw request body, Base64-encoded, using the secret of your ad hoc webhook. |
+| `flashfx-request-id` | A unique ID of this event. Each retry has the same ID.                                        |
+
+The payload includes `eventScheduledAt`.
+
+Find the secret in Flash Connect → Webhooks, in the "Ad hoc webhooks (callbackUri)" record. It is created with your first ad hoc webhook and lists every attempt and your server's response code. It cannot be edited. If you delete it, the next ad hoc webhook creates a new record with a new secret.
+
+Verify the signature the same way as for [regular webhooks](https://developer.flash-payments.com/basics/webhooks/regular-webhooks). Ad hoc webhooks are sent to public internet addresses only.
+
+### Example
 
 {% hint style="info" %}
 This is just an example. Feel free to sign your URLs the way you want.

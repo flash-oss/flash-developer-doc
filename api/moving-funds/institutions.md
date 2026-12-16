@@ -25,6 +25,8 @@ An institution can carry a `bic`, an `lei`, or both. Please add at least one of 
 
 The `institutions` query lists your institutions with their identifiers. Anyone can look up an `lei` for free at [search.gleif.org](https://search.gleif.org/).
 
+From March 2027, NPP Release 10 requires every international funds transfer sent on behalf of an instructing institution to identify that institution by its LEI or BIC. If an institution has no `bic`, add its `lei` via `updateInstitution` or in Flash Connect → Institutions.
+
 ### Creating institutions
 
 There are three ways to create an institution:
