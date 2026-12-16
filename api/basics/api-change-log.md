@@ -4,6 +4,12 @@ description: History of changes to this API schema
 
 # API change log
 
+## 2026-12-16
+
+### Added
+
+* The payment webhooks now include the `externalReference` field. These webhooks are `payment_created`, `currency_converted`, `payment_complete`, `payment_failed` and `payment_cancelled`. For an inbound payment, it is the reference that the sender gave. See [Webhooks](webhooks/).
+
 ## 2026-12-15
 
 ### Changed
