@@ -43,7 +43,7 @@ If our smart AML/TM checks stop your withdrawal for manual review, you can have 
 \
 This enables the transaction to continue as if it were approved by the compliance analyst. It can be particularly useful during your integration testing activities and also help with UAT regression testing later.
 
-If our checks stop the payout for review, the status becomes <mark style="color:orange;">`REVIEWING`</mark>, and you receive withdrawal\_reviewing. If our checks do not stop the payout, `PUSH_AML` has no effect.
+If our checks stop the payout for review, the status becomes <mark style="color:orange;">`REVIEWING`</mark>, and you receive `withdrawal_reviewing`. If our checks do not stop the payout, `PUSH_AML` has no effect.
 
 #### 4. Request for Information (RFI) is initiated by the Flash Compliance Team
 

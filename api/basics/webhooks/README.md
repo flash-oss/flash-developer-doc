@@ -10,19 +10,19 @@ The **sequence of events** depends on how the transaction progresses, see [Withd
 
 There are two types of webhooks in Flash Payments.
 
-* [Regular webhooks](regular-webhooks.md) - a URL would need to be saved to your [FlashConnect](https://connect.uat.flash-payments.com.au/) settings. Supports all types of events.
+* [Regular webhooks](regular-webhooks.md) - a URL would need to be saved to your [Flash Connect](https://connect.uat.flash-payments.com.au/) settings. Supports all types of events.
   * You can browse the history of all the webhook HTTP requests and your server responses, their JSON bodies and headers.
   * If there is no response we will show you what exactly the problem is: DNS issue, networking issue, 5XX response, etc.
   * You can receive webhooks when a deposit lands to your Virtual Account Number (VAN).
-* [Ad hoc webhooks](adhoc-webhooks.md) - you would need to provide a callback URL per each payment/withdrawal/conversion while creating them.
+* [Ad hoc webhooks](adhoc-webhooks.md) - you would need to provide a callback URL per each payment/withdrawal/conversion while creating them. Flash Connect shows their history too.
 
-Give us the final URL of your endpoint. Do not redirect webhook requests. After a 301, 302 or 303 redirect, the request arrives as a GET without the event. For [regular webhooks](regular-webhooks.md), the URL must resolve to a public IPv4 address.
+Give us the final URL of your endpoint. Do not redirect webhook requests. After a 301, 302 or 303 redirect, the request arrives as a GET without the event. The URL of a regular or ad hoc webhook must resolve to a public IPv4 address.
 
 ### Security
 
 #### Cryptographic signature
 
-[Regular webhooks](regular-webhooks.md) carry a cryptographic signature in the `flashfx-signature` header. Ad hoc webhooks are signed the same way, with the secret of your ad hoc webhook. See [Ad hoc webhooks](https://developer.flash-payments.com/basics/webhooks/adhoc-webhooks). You can add your own signature to the `callbackUri`.
+[Regular webhooks](regular-webhooks.md) carry a cryptographic signature in the `flashfx-signature` header. Ad hoc webhooks are signed the same way, with the secret of your ad hoc webhook. See [Ad hoc webhooks](adhoc-webhooks.md). You can add your own signature to the `callbackUri`.
 
 #### Headers
 
@@ -49,14 +49,16 @@ All webhook HTTP requests would be coming from these IP addresses:
 * Reply with a 2xx status to every event that you receive, also to events that you do not use. For any other reply, we send the event again. When all attempts fail, the event is not delivered.
 * Do not make your code fail when a field is missing. For example, a deposit into your master account has no `subClient`.
 * Ignore fields and events that you do not know. We can add new ones.
-* The same event can arrive more than once. Use the `flashfx-request-id` header of a [regular webhook](regular-webhooks.md) to find repeats.
+* The same event can arrive more than once. Use the `flashfx-request-id` header to find repeats.
 * Events can arrive out of order. When the status is important, read it with the API, for example with the `withdrawal` query.
 
 ### Example payloads
 
-The examples below show the fields that an event can carry. Fields that have no value, for example an empty list, are left out.&#x20;
+The examples below show the fields that an event can carry. Fields that have no value, for example an empty list, are left out.
 
-**Deposits**
+**Deposits**\
+\
+A deposit to a PayID also has `recipient.payid`. See [Deposits to a PayID](../../moving-funds/deposits/deposits-to-a-payid.md).
 
 <details>
 
@@ -66,6 +68,7 @@ The examples below show the fields that an event can carry. Fields that have no 
 </strong>  "event": "deposit_initiated",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "603f0198770d6595e3c83e0d",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 100,
   "totalFee": 1,
   "currency": "AUD",
@@ -104,6 +107,7 @@ The examples below show the fields that an event can carry. Fields that have no 
 </strong>  "event": "deposit_reviewing",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "603f0198770d6595e3c83e0d",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 100,
   "totalFee": 1,
   "currency": "AUD",
@@ -143,6 +147,7 @@ The examples below show the fields that an event can carry. Fields that have no 
 </strong>  "event": "deposit_cleared",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "603f0198770d6595e3c83e0d",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 100,
   "totalFee": 1,
   "currency": "AUD",
@@ -183,6 +188,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "deposit_cancelled",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "603f0198770d6595e3c83e0d",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 100,
   "totalFee": 1,
   "currency": "AUD",
@@ -223,6 +229,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "deposit_refunding",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "603f0198770d6595e3c83e0d",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 100,
   "totalFee": 1,
   "refundAmount": 99,
@@ -260,12 +267,12 @@ The examples below show the fields that an event can carry. Fields that have no 
 
 <summary>deposit_refunded</summary>
 
-```json
-{
+<pre class="language-json"><code class="lang-json">{
   "event": "deposit_refunded",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "603f0198770d6595e3c83e0d",
-  "amount": 100,
+<strong>  "createdAt": "2026-03-03T01:25:10.512Z",
+</strong>  "amount": 100,
   "totalFee": 1,
   "refundAmount": 99,
   "currency": "AUD",
@@ -295,7 +302,7 @@ The examples below show the fields that an event can carry. Fields that have no 
     "externalId": "111222333"
   }
 }
-```
+</code></pre>
 
 </details>
 
@@ -310,6 +317,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "withdrawal_initiated",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "51711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 2000,
   "totalFee": 1,
   "currency": "AUD",
@@ -335,6 +343,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "withdrawal_reviewing",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "51711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 2000,
   "totalFee": 1,
   "currency": "AUD",
@@ -361,6 +370,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "withdrawal_pending",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "51711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 2000,
   "totalFee": 1,
   "currency": "AUD",
@@ -387,12 +397,13 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "withdrawal_completed",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "51711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 2000,
   "totalFee": 1,
   "currency": "AUD",
   "externalId": "12344321",
   "statusMessage": "Payout processed",
-  "clearedAt": "2021-03-03T03:25:12.792Z",
+  "clearedAt": "2026-03-03T03:25:12.792Z",
   "subClient": {
     "id": "203af01936410fd5d5e3c8f14d",
     "fullName": "ACME Inc",
@@ -414,6 +425,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "withdrawal_failed",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "51711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 2000,
   "totalFee": 1,
   "currency": "AUD",
@@ -439,6 +451,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "withdrawal_refunded",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "51711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 2000,
   "totalFee": 1,
   "refundAmount": 2000,
@@ -474,12 +487,13 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "withdrawal_cancelled",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "51711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "amount": 2000,
   "totalFee": 1,
   "currency": "AUD",
   "externalId": "12344321",
   "rejectCode": "CANCELLATION_REQUESTED_BY_PARTICIPANT",
-  "rejectedAt": "2025-07-24T21:41:14.581Z",
+  "rejectedAt": "2026-03-03T03:25:12.792Z",
   "statusMessage": "The transaction is rejected upon request.",
   "subClient": {
     "id": "203af01936410fd5d5e3c8f14d",
@@ -493,7 +507,9 @@ The examples below show the fields that an event can carry. Fields that have no 
 
 </details>
 
-**Payments**
+**Payments**\
+\
+Each payment event has `externalId` and `subClient` when the payment has them.
 
 <details>
 
@@ -504,6 +520,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "currency_converted",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "60711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "fromAmount": 1000,
   "fromCurrency": "AUD",
   "toAmount": 411.04,
@@ -524,6 +541,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "payment_complete",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "60711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "fromAmount": 1000,
   "fromCurrency": "AUD",
   "toAmount": 411.04,
@@ -544,6 +562,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "payment_failed",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "60711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "fromAmount": 1000,
   "fromCurrency": "AUD",
   "toAmount": 411.04,
@@ -564,6 +583,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "payment_cancelled",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "60711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "fromAmount": 1000,
   "fromCurrency": "AUD",
   "toAmount": 411.04,
@@ -584,6 +604,7 @@ The examples below show the fields that an event can carry. Fields that have no 
   "event": "payment_created",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "60711af8c078ba061f623531",
+  "createdAt": "2026-03-03T01:25:10.512Z",
   "fromAmount": 3500,
   "fromCurrency": "EUR",
   "toAmount": 2501.94,
@@ -877,7 +898,9 @@ The examples below show the fields that an event can carry. Fields that have no 
 
 </details>
 
-**Request for Information (RFI)**
+**Request for Information (RFI)**\
+\
+An RFI event lists the linked transactions in `depositIds`, `withdrawalIds` and `paymentIds`.
 
 <details>
 

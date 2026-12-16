@@ -16,7 +16,7 @@ This documentation website **does not have full list of API** fields and methods
 
 ## High level feature overview
 
-You can search, visualise, or extract your data using our [FlashConnect](https://connect.uat.flash-payments.com.au/) interface.
+You can search, visualise, or extract your data using our [Flash Connect](https://connect.uat.flash-payments.com.au/) interface.
 
 ### Instant local Australian deposit (aka pay-in)
 
@@ -32,9 +32,9 @@ By default, only you can deposit into your VAN. Third-party deposits are also su
 
 Deposits are typically processed in real time, but depending on the bank, there may be a delay of up to 24 hours.
 
-You can configure webhook notifications to receive alerts for every deposit made to your VAN. Please visit [FlashConnect](https://connect.uat.flash-payments.com.au/) to set up your deposit webhook.
+You can configure webhook notifications to receive alerts for every deposit made to your VAN. Please visit [Flash Connect](https://connect.uat.flash-payments.com.au/) to set up your deposit webhook.
 
-You can manually reject unwanted deposits via the [FlashConnect](https://connect.uat.flash-payments.com.au/) interface. The funds will be returned to the original sender bank account.
+You can manually reject unwanted deposits via the [Flash Connect](https://connect.uat.flash-payments.com.au/) interface. The funds will be returned to the original sender bank account.
 
 ### Local Australian withdrawal (aka pay-out)
 
@@ -46,7 +46,7 @@ If a payout fails, you will receive a webhook notification detailing the reason 
 
 The payout remitter name is configurable. You can give us the remitter name as `withdrawal.sender` data property. This is especially useful for FX-linked payouts. If a Brazilian mama Katarina Oreiro sends money to her son in Australia, he will see his mom's name in the bank statement - "Payment from Katarina Oreiro".
 
-Payouts can also be done via the [FlashConnect](https://connect.uat.flash-payments.com.au/) interface.
+Payouts can also be done via the [Flash Connect](https://connect.uat.flash-payments.com.au/) interface.
 
 ### Send or receive money internationally
 
@@ -66,9 +66,9 @@ The API token you generate expires in 24 hours. Do not hardcode this: read the e
 
 You can't reset your own password until we verify your identity.
 
-The [FlashConnect](https://connect.uat.flash-payments.com.au/login) interface supports Google and One-Time-Password logins.
+The [Flash Connect](https://connect.uat.flash-payments.com.au/login) interface supports Google and One-Time-Password logins.
 
-[Regular webhooks](basics/webhooks/regular-webhooks.md) have cryptographic signatures.
+[Webhooks](basics/webhooks/) have cryptographic signatures.
 
 IP address whitelisting feature is available from FlashConnect interface allowing login to our APIs from only preapproved addresses that you specify.
 

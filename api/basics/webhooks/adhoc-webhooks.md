@@ -4,15 +4,7 @@ description: How to secure your callback endpoints
 
 # Ad hoc webhooks
 
-When [sending a payment](../../fx/payments/send-funds.md), [creating a local withdrawal](../../moving-funds/payouts/withdraw-funds.md) or [ordering a conversion](../../fx/conversions/) you can provide us a webhook (callback) URI - `callbackUri`. We call it when the status of the payment, withdrawal or conversion changes. If your endpoint does not reply with a 2xx status, we try again after **6, 60 and 600 seconds, like regular webhooks**. Then we stop.
-
-Optionally, you can also generate and add your own `?signature=ASecretPerPaymentKey` query to your `callbackUri` to make sure it's Flash Payments calling your webhook endpoint. For example:
-
-```
-https://my-webhooks.example.com/flash-payments?signature=oZaDlmfXbdXSKCnuWrvos2ImVBFX2Ru5
-```
-
-To avoid storing the signatures in a database we recommend generating them on the fly using a strong hash function or any kind of cryptography.
+When [sending a payment](../../fx/payments/send-funds.md), [creating a local withdrawal](../../moving-funds/payouts/withdraw-funds.md) or [ordering a conversion](../../fx/conversions/) you can provide us a webhook (callback) URI - `callbackUri`. We call it when the status of the payment, withdrawal or conversion changes. If your endpoint does not reply with a 2xx status, we try again. Then we stop.
 
 ### Signature and headers
 
@@ -25,9 +17,23 @@ Every call to your `callbackUri` carries the same headers as a regular webhook:
 
 The payload includes `eventScheduledAt`.
 
-Find the secret in Flash Connect → Webhooks, in the "Ad hoc webhooks (callbackUri)" record. It is created with your first ad hoc webhook and lists every attempt and your server's response code. It cannot be edited. If you delete it, the next ad hoc webhook creates a new record with a new secret.
+Find the secret in Flash Connect → Webhooks, in the "Ad hoc webhooks (callbackUri)" record. We create the record when we send your first ad hoc webhook, so the secret is not available before that. The record lists the attempts and the response code of your server. It cannot be edited.\
+\
+If you delete the record, the retries that are pending stop and its attempts are no longer shown. The next ad hoc webhook creates a new record with a new secret.
 
-Verify the signature the same way as for [regular webhooks](https://developer.flash-payments.com/basics/webhooks/regular-webhooks). Ad hoc webhooks are sent to public internet addresses only.
+Verify the signature the same way as for [regular webhooks](regular-webhooks.md). The `callbackUri` must resolve to a public IPv4 address.
+
+### Your own signature (optional)
+
+You can also generate and add your own `?signature=ASecretPerPaymentKey` query to your `callbackUri` to make sure it's Flash Payments calling your webhook endpoint. For example:
+
+```
+https://my-webhooks.example.com/flash-payments?signature=oZaDlmfXbdXSKCnuWrvos2ImVBFX2Ru5
+```
+
+To avoid storing the signatures in a database we recommend generating them on the fly using a strong hash function or any kind of cryptography.\
+\
+The attempts in Flash Connect show the full `callbackUri`, with your `signature` value.
 
 ### Example
 

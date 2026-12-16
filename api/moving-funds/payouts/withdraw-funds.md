@@ -598,5 +598,5 @@ The optional `callbackUri` will be invoked several times during the processing o
 {% hint style="danger" %}
 **Security note**
 
-The callback (aka [webhook](../../basics/webhooks/adhoc-webhooks.md)) endpoint URI can be invoked by anyone on the internet. Thus opening up a potential attack vector. See [Webhooks](../../basics/webhooks/adhoc-webhooks.md) page to secure your data properly.
+The callback (aka [webhook](../../basics/webhooks/adhoc-webhooks.md)) endpoint URI can be invoked by anyone on the internet. Verify the `flashfx-signature` header of each call. See [Ad hoc webhooks](../../basics/webhooks/adhoc-webhooks.md).
 {% endhint %}

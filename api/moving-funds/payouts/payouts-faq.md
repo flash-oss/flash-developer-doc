@@ -114,7 +114,7 @@ In both cases, the status goes from `CONFIRMED` to `FAILED` to `REFUNDED`, with 
 
 A return is not a new transaction. The status of the first withdrawal changes to `REFUNDED`. Thus, all the data that you need is in the withdrawal that you already have:
 
-* The `withdrawal_failed` and `withdrawal_refunded` webhooks have the same `id` that `createWithdrawal` returned, as well as your `externalId`. The `withdrawal_failed` webhook also has the statusMessage. The `withdrawal_failed` and `withdrawal_refunded` webhooks do not have the `rejectCode`. Use the `withdrawal` query to get it. The `withdrawal_refunded` webhook includes `refundAmount`, `refundReason`, `refundedAt`, and the BSB and account number of the recipient.
+* The `withdrawal_failed` and `withdrawal_refunded` webhooks have the same `id` that `createWithdrawal` returned, as well as your `externalId`.  Both webhooks also have `statusMessage`. The `withdrawal_failed` and `withdrawal_refunded` webhooks do not have the `rejectCode`. Use the `withdrawal` query to get it. The `withdrawal_refunded` webhook includes `refundAmount`, `refundReason`, `refundedAt`, and the BSB and account number of the recipient.
 * The `Withdrawal` object returns `status`, `rejectCode`, `statusMessage`, `rejectedAt` and `refundedAt`. The `withdrawals` query can filter by `externalId`.
 
 We return the refunded amount to your balance automatically and keep the fee. Returns do not occur often. The usual cause is incorrect recipient details, so the usual `rejectCode` is an invalid or closed account.
