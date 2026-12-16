@@ -47,7 +47,7 @@ All webhook HTTP requests would be coming from these IP addresses:
 #### Rules for your endpoint
 
 * Reply with a 2xx status to every event that you receive, also to events that you do not use. For any other reply, we send the event again. When all attempts fail, the event is not delivered.
-* Do not make your code fail when a field is missing. For example, a deposit into your master account has no `subClient`, and `totalFee` can be left out when the fee is 0.
+* Do not make your code fail when a field is missing. For example, a deposit into your master account has no `subClient`.
 * Ignore fields and events that you do not know. We can add new ones.
 * The same event can arrive more than once. Use the `flashfx-request-id` header of a [regular webhook](regular-webhooks.md) to find repeats.
 * Events can arrive out of order. When the status is important, read it with the API, for example with the `withdrawal` query.
