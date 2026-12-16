@@ -84,9 +84,9 @@ A deposit to a PayID also has `recipient.payid`. See [Deposits to a PayID](../..
     "companyName": "ACME Inc",
     "bankName": "Bank ACME",
     "bankCountry": "AU",
-<strong>    "bsb": "809387",
-</strong><strong>    "accountNo": "1839394"
-</strong>  },
+    "bsb": "809387",
+    "accountNo": "1839394"
+  },
   "subClient": {
     "id": "203af01936410fd5d5e3c8f14d",
     "fullName": "ACME Inc",
@@ -267,12 +267,13 @@ A deposit to a PayID also has `recipient.payid`. See [Deposits to a PayID](../..
 
 <summary>deposit_refunded</summary>
 
-<pre class="language-json"><code class="lang-json">{
+```json
+{
   "event": "deposit_refunded",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "603f0198770d6595e3c83e0d",
-<strong>  "createdAt": "2026-03-03T01:25:10.512Z",
-</strong>  "amount": 100,
+  "createdAt": "2026-03-03T01:25:10.512Z",
+  "amount": 100,
   "totalFee": 1,
   "refundAmount": 99,
   "currency": "AUD",
@@ -302,7 +303,7 @@ A deposit to a PayID also has `recipient.payid`. See [Deposits to a PayID](../..
     "externalId": "111222333"
   }
 }
-</code></pre>
+```
 
 </details>
 

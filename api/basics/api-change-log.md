@@ -28,7 +28,7 @@ description: History of changes to this API schema
 ### Changed
 
 * `companyName` of a sender is now `null` when the sender is an `INDIVIDUAL` or `JOINT` sub-client. Before, it returned the account name.
-* Ad hoc webhooks (calls to the `callbackUri` you pass with a payment, withdrawal or conversion) now carry a `flashfx-signature` header, signed with the secret of your ad hoc webhook, and a `flashfx-request-id` header. The payload now includes `eventScheduledAt`. Calls are sent to public IPv4 addresses only.
+* Ad hoc webhooks (calls to the `callbackUri` you pass with a payment, withdrawal or conversion) now carry a `flashfx-signature` header, signed with the secret of your ad hoc webhook, and a `flashfx-request-id` header. The payload now includes `eventScheduledAt`. Retries now follow the schedule of regular webhooks: 6, 60 and 600 seconds. Calls are sent to public IPv4 addresses only.
 * Flash Connect → Webhooks shows one read-only "Ad hoc webhooks (callbackUri)" record with its secret and every attempt. No change is needed on your side. See [Ad hoc webhooks](webhooks/adhoc-webhooks.md).
 
 ## 2026-12-02

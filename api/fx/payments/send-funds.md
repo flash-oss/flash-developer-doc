@@ -388,5 +388,5 @@ Please note that `toAmount` (or `fromAmount`) and other fluctuating payment prop
 {% hint style="danger" %}
 **Security note**
 
-The callback (aka [webhook](../../basics/webhooks/adhoc-webhooks.md)) endpoint URI can be invoked by anyone in the internet. Verify the `flashfx-signature` header of each call. See [Ad hoc webhooks](../../basics/webhooks/adhoc-webhooks.md).
+The callback (aka [webhook](../../basics/webhooks/adhoc-webhooks.md)) endpoint URI can be invoked by anyone on the internet. Verify the `flashfx-signature` header of each call. See [Ad hoc webhooks](../../basics/webhooks/adhoc-webhooks.md).
 {% endhint %}
