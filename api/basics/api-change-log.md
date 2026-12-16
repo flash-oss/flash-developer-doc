@@ -4,6 +4,13 @@ description: History of changes to this API schema
 
 # API change log
 
+## 2026-12-15
+
+### Changed
+
+* `clientType` on `createSubClient` stays optional. If you leave it out, a `COMPANY` is created when `legalName` is sent and an `INDIVIDUAL` otherwise.
+* `principals` is required when you create a `COMPANY` sub-client, since 1 December 2026. Add principals to your existing company sub-clients via `updateSubClient` or in Flash Connect. See [Principals](../accounts/virtual-account-numbers/create-sub-clients/principals.md).
+
 ## 2026-12-07
 
 ### Added
@@ -15,20 +22,6 @@ description: History of changes to this API schema
 ### Changed
 
 * `companyName` of a sender is now `null` when the sender is an `INDIVIDUAL` or `JOINT` sub-client. Before, it returned the account name.
-
-## 2026-12-02
-
-## 2026-12-15
-
-### Changed
-
-* `clientType` on `createSubClient` stays optional. If you leave it out, a `COMPANY` is created when `legalName` is sent and an `INDIVIDUAL` otherwise.
-* `principals` is required when you create a `COMPANY` sub-client, since 1 December 2026. Add principals to your existing company sub-clients via `updateSubClient` or in Flash Connect. See [Principals](../accounts/virtual-account-numbers/create-sub-clients/principals.md).
-
-## 2026-12-07
-
-### Changed
-
 * Ad hoc webhooks (calls to the `callbackUri` you pass with a payment, withdrawal or conversion) now carry a `flashfx-signature` header, signed with the secret of your ad hoc webhook, and a `flashfx-request-id` header. The payload now includes `eventScheduledAt`. Calls are sent to public internet addresses only.
 * Flash Connect → Webhooks shows one read-only "Ad hoc webhooks (callbackUri)" record with its secret and every attempt. No change is needed on your side. See [Ad hoc webhooks](webhooks/adhoc-webhooks.md).
 
