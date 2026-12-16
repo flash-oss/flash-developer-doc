@@ -22,7 +22,7 @@ Give us the final URL of your endpoint. Do not redirect webhook requests. After 
 
 #### Cryptographic signature
 
-[Regular webhooks](regular-webhooks.md) carry a cryptographic signature in the `flashfx-signature` header. [Ad hoc webhooks](adhoc-webhooks.md) have no signature from us. You can add your own signature to the `callbackUri`.
+[Regular webhooks](regular-webhooks.md) carry a cryptographic signature in the `flashfx-signature` header. Ad hoc webhooks are signed the same way, with the secret of your ad hoc webhook. See [Ad hoc webhooks](https://developer.flash-payments.com/basics/webhooks/adhoc-webhooks). You can add your own signature to the `callbackUri`.
 
 #### Headers
 
@@ -35,7 +35,7 @@ flashfx-request-id: [A unique ID of this event for this endpoint. Each retry has
 flashfx-signature: [The cryptographic signature]
 ```
 
-An [ad hoc webhook](adhoc-webhooks.md) request has only the `content-type` and `user-agent` headers.
+Ad hoc webhook requests have the same headers, including `flashfx-signature` and `flashfx-request-id`.
 
 #### Flash Payments webhook request IP address
 
@@ -54,7 +54,7 @@ All webhook HTTP requests would be coming from these IP addresses:
 
 ### Example payloads
 
-The examples below show the fields that an event can carry. Fields that have no value, for example an empty list, are left out. [Ad hoc webhooks](adhoc-webhooks.md) have no `eventScheduledAt`.
+The examples below show the fields that an event can carry. Fields that have no value, for example an empty list, are left out.&#x20;
 
 **Deposits**
 

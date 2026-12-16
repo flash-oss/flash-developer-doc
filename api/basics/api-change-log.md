@@ -18,6 +18,22 @@ description: History of changes to this API schema
 
 ## 2026-12-02
 
+## 2026-12-15
+
+### Changed
+
+* `clientType` on `createSubClient` stays optional. If you leave it out, a `COMPANY` is created when `legalName` is sent and an `INDIVIDUAL` otherwise.
+* `principals` is required when you create a `COMPANY` sub-client, since 1 December 2026. Add principals to your existing company sub-clients via `updateSubClient` or in Flash Connect. See [Principals](../accounts/virtual-account-numbers/create-sub-clients/principals.md).
+
+## 2026-12-07
+
+### Changed
+
+* Ad hoc webhooks (calls to the `callbackUri` you pass with a payment, withdrawal or conversion) now carry a `flashfx-signature` header, signed with the secret of your ad hoc webhook, and a `flashfx-request-id` header. The payload now includes `eventScheduledAt`. Calls are sent to public internet addresses only.
+* Flash Connect → Webhooks shows one read-only "Ad hoc webhooks (callbackUri)" record with its secret and every attempt. No change is needed on your side. See [Ad hoc webhooks](webhooks/adhoc-webhooks.md).
+
+## 2026-12-02
+
 ### Added
 
 * The `bankInfo` query now also finds banks by `ifsc` (India), `clabe` (Mexico), `ncc` (New Zealand), `rtn` (US) and `crn` (Canada).
@@ -54,6 +70,7 @@ New inputs and fields for [Adverse Media Search](../compliance/adverse-media-sea
 * `firstName`, `lastName`, `email`, `mobile`, `dob` and `idDoc` on `CreateSubClientInput` are no longer marked as required in the schema. They are still required for `INDIVIDUAL` and `COMPANY` sub-clients. If you generate code from the schema, regenerate it.
 * New optional `clientType` field on the `createSubClient` mutation: `INDIVIDUAL` or `COMPANY`. When you leave it out, requests work as before.
 * `legalName` of an `INDIVIDUAL` sub-client now returns the person’s full name. Before, it was `null`.
+* New optional `lei` field (Legal Entity Identifier) on `Institution`, `InstitutionInput` and `InstitutionQueryInput`. It works like `bic`: 20 characters with a valid checksum, stored uppercase without spaces. See [Institutions](../moving-funds/institutions.md).
 
 ## 2026-10-29
 
