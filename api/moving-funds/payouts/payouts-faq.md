@@ -81,7 +81,7 @@ Sometimes our automated checks send a withdrawal to our Compliance team for revi
 
 Our Compliance team works in Sydney business hours. The time for a review is different for each case. The best way to prevent a manual review is to submit accurate sender and recipient details, with full addresses.
 
-The `REVIEWING` status has no time limit. A timer starts only when our Compliance team sends you a [Request for Information (RFI)](../../compliance/request-for-information/), a set of questions about the withdrawal, which you must answer. The deadline of the RFI is 7 business days. If you do not answer in 8 business days, we cancel the withdrawal with `rejectCode: DATA_ENQUIRY_TIME_ELAPSED` and return the amount to your balance.
+The `REVIEWING` status has no time limit. A timer starts only when our Compliance team sends you a [Request for Information (RFI)](../../compliance/request-for-information/), a set of questions about the withdrawal, which you must answer. The `deadline` of the RFI is 8 business days after we create it. If you do not answer by the `deadline`, we cancel the withdrawal with `rejectCode: DATA_ENQUIRY_TIME_ELAPSED` and return the amount to your balance.
 
 </details>
 
@@ -161,6 +161,9 @@ We send webhooks if you set a `callbackUri` on the withdrawal, or if you turned 
 
 **Automated checks decline the payout**\
 `withdrawal_initiated` → `withdrawal_cancelled`
+
+**The recipient account is a Flash account**  \
+`withdrawal_initiated` → `withdrawal_completed`
 
 **The recipient's bank rejects the payout**\
 `withdrawal_initiated` →(`withdrawal_reviewing`)→ `withdrawal_pending` → `withdrawal_failed` + `withdrawal_refunded`&#x20;

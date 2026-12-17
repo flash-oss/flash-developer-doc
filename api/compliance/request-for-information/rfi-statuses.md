@@ -13,7 +13,7 @@ Most common RFI status transitions follow one of these paths.
 1. It starts when our compliance review flags one of your transactions. An RFI is created with a list of questions and a response deadline.\
    \
    Status  `PENDING` means the RFI is open for your response. \
-   Answer each question via [`answerRfiQuestion`](answer-rfi-questions.md) before `deadline`. The status stays `PENDING` until all answers are received or the deadline passes.<br>
+   Answer each question via [`answerRfiQuestion`](answer-rfi-questions.md) before `deadline`. The status stays `PENDING` until all answers are received.<br>
 2. The last open question is answered.\
    \
    Status `ASSESSING` means that all your answers have been received and are under our review. No action is required from you.<br>
@@ -26,7 +26,7 @@ Most common RFI status transitions follow one of these paths.
 
 `PENDING` → `CLOSED`
 
-An RFI can also move to `CLOSED` directly from `PENDING` when you [decline it](decline-an-rfi.md), or when the deadline passes without a complete response from your end.
+An RFI can also move to `CLOSED` directly from `PENDING` when you [decline it](decline-an-rfi.md), or when we close it later because your response is not complete.
 
 \
 **Cancelled path**

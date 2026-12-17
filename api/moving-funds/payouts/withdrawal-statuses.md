@@ -15,7 +15,8 @@ description: Withdrawal processing statuses
    4. Our automated checks can also cancel it at once, with no review.\
       `INITIALISED` → `CANCELLED`
 2. The transaction is sent to the recipient bank for processing.\
-   `INITIALISED` → `PENDING`
+   `INITIALISED` → `PENDING`&#x20;
+   * If the recipient account is with Flash Payments, for example the virtual account of another Flash client, no other bank is involved. The payout completes at once (`INITIALISED` → `CONFIRMED`), without the `PENDING` status and without the `withdrawal_pending` webhook.
 3. `PENDING` →
    * `CONFIRMED` - _the recipient bank has the money now_. Does not mean the beneficiary account number was credited though. Mostly _**FINAL status**_. Except when bank decides to return the funds, the withdrawal gets refunded (see step 4).
    * `FAILED` - NOT FINAL status. Depending on the processing error we have three scenarios now.

@@ -20,10 +20,10 @@ By default, only you are permitted to make deposits. However, we can enable thir
 
 We can also enable the [sub-client](../../accounts/virtual-account-numbers/) feature. It allows you to programmatically create client accounts with dedicated BSB and account number for transactional purposes. You can give these bank account details to your clients to accept deposits. Once funds arrive, we will increase your account balance, and you will see a deposit with sub-client information linked to it.
 
-To browse your deposits, you can use our [FlashConnect](https://connect.uat.flash-payments.com.au/login) interface.
+To browse your deposits, you can use our [Flash Connect](https://connect.uat.flash-payments.com.au/login) interface.
 
 {% hint style="info" %}
-Tip. You can simulate and test a deposit with the FlashConnect tool in the UAT environment. Just go to the _Deposits_ page and click "SEND TEST DEPOSIT".\
+Tip. You can simulate and test a deposit with the Flash Connect tool in the UAT environment. Just go to the _Deposits_ page and click "SEND TEST DEPOSIT".\
 \
 Additionally, you can test a deposit sent to your [sub-client](../../accounts/virtual-account-numbers/) in the UAT. Just go to the _Sub-clients_ page, find the sub-client, and click "SEND TEST DEPOSIT". If the sub-client has [PayIDs](../../accounts/virtual-account-numbers/sub-client-payids.md), you can pick one to simulate a payment addressed to it.
 {% endhint %}

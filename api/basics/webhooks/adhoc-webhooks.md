@@ -4,7 +4,7 @@ description: How to secure your callback endpoints
 
 # Ad hoc webhooks
 
-When [sending a payment](../../fx/payments/send-funds.md), [creating a local withdrawal](../../moving-funds/payouts/withdraw-funds.md) or [ordering a conversion](../../fx/conversions/) you can provide us a webhook (callback) URI - `callbackUri`. We call it when the status of the payment, withdrawal or conversion changes. If your endpoint does not reply with a 2xx status, we try again after 6, 60 and 600 seconds, like regular webhooks. Then we stop.
+When [sending a payment](../../fx/payments/send-funds.md), [creating a local withdrawal](../../moving-funds/payouts/withdraw-funds.md) or [ordering a conversion](../../fx/conversions/) you can provide us a webhook (callback) URI - `callbackUri`. Use an `https://` address. We call it when the status of the payment, withdrawal or conversion changes. If your endpoint does not reply with a 2xx status, we try again after 6, 60 and 600 seconds, like regular webhooks. Then we stop.
 
 ### Signature and headers
 
@@ -15,7 +15,7 @@ Every call to your `callbackUri` carries the same headers as a regular webhook:
 | `flashfx-signature`  | HMAC-SHA256 of the raw request body, Base64-encoded, using the secret of your ad hoc webhook. |
 | `flashfx-request-id` | A unique ID of this event. Each retry has the same ID.                                        |
 
-The payload includes `eventScheduledAt`.
+The body is the same as the body of a regular webhook. See the examples in [Webhooks](./). If you also have a regular webhook for the event, you receive both.
 
 Find the secret in Flash Connect → Webhooks, in the "Ad hoc webhooks (callbackUri)" record. We create the record when we send your first ad hoc webhook, so the secret is not available before that. The record lists the attempts and the response code of your server. It cannot be edited.\
 \
@@ -35,7 +35,7 @@ To avoid storing the signatures in a database we recommend generating them on th
 \
 The attempts in Flash Connect show the full `callbackUri`, with your `signature` value.
 
-### Example
+#### Example
 
 {% hint style="info" %}
 This is just an example. Feel free to sign your URLs the way you want.
@@ -46,7 +46,7 @@ You would need to implement two functions.
 1. Function to generate "signature".
 2. Function to verify the "signature".
 
-### Generating signatures
+#### Generating signatures
 
 Node.js pseudo code to generate a signature in your integration code.
 
@@ -69,7 +69,7 @@ const externalId = stringIdFromMyDatabase;
 
 The code above creates a `callbackUri` and `externalId` variables. Use both of them when creating a transfer in Flash Payments API.
 
-### Verifying signatures
+#### Verifying signatures
 
 Node.js pseudo code of your webhook HTTP request handler.
 
@@ -84,6 +84,8 @@ function myCallbackEndpointHandler(req, res) {
     return;
   }
   
+   res.sendStatus(200);
+   
   // continue with the webhook processing
 }
 ```

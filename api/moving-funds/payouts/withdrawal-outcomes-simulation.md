@@ -21,7 +21,7 @@ Typically, you want to adapt your system to handle the following common withdraw
 
 #### 1. Too long in the <mark style="color:orange;">REVIEWING</mark> status
 
-If your withdrawal is in this status this means that we are doing an internal review of it. It happens occasionally when you trigger our monitoring rules. Sometimes we also send you a [Request for Information (RFI)](../../compliance/request-for-information/) by email and with the `rfi_created` webhook. If you get an RFI, answer it so that the review can continue. In other words, if there is a delay - it's on you. Because Flash Payments delivers all your transactions in real-time 24/7.
+If your withdrawal is in this status this means that we are doing an internal review of it. It happens occasionally when you trigger our monitoring rules. Sometimes we also send you a [Request for Information (RFI)](../../compliance/request-for-information/) by email and with the `rfi_created` webhook. If you get an RFI, answer it so that the review can continue.
 
 {% hint style="info" %}
 Please always provide accurate [sender](../senders/#create-a-sender) and [recipient](../recipients/#create-a-recipient) information, including the full address, to prevent delays associated with internal compliance reviews on our side.

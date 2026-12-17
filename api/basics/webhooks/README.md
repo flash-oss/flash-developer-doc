@@ -1,5 +1,5 @@
 ---
-description: Two types of the webhooks
+description: Two types of webhooks
 ---
 
 # Webhooks
@@ -64,8 +64,9 @@ A deposit to a PayID also has `recipient.payid`. See [Deposits to a PayID](../..
 
 <summary>deposit_initiated</summary>
 
-<pre class="language-json"><code class="lang-json"><strong>{
-</strong>  "event": "deposit_initiated",
+```json
+{
+  "event": "deposit_initiated",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "603f0198770d6595e3c83e0d",
   "createdAt": "2026-03-03T01:25:10.512Z",
@@ -95,7 +96,7 @@ A deposit to a PayID also has `recipient.payid`. See [Deposits to a PayID](../..
     "externalId": "111222333"
   }
 }
-</code></pre>
+```
 
 </details>
 
@@ -103,8 +104,9 @@ A deposit to a PayID also has `recipient.payid`. See [Deposits to a PayID](../..
 
 <summary>deposit_reviewing</summary>
 
-<pre class="language-json"><code class="lang-json"><strong>{
-</strong>  "event": "deposit_reviewing",
+```json
+{  
+  "event": "deposit_reviewing",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "603f0198770d6595e3c83e0d",
   "createdAt": "2026-03-03T01:25:10.512Z",
@@ -135,7 +137,7 @@ A deposit to a PayID also has `recipient.payid`. See [Deposits to a PayID](../..
     "externalId": "111222333"
   }
 }
-</code></pre>
+```
 
 </details>
 
@@ -143,8 +145,9 @@ A deposit to a PayID also has `recipient.payid`. See [Deposits to a PayID](../..
 
 <summary>deposit_cleared</summary>
 
-<pre class="language-json"><code class="lang-json"><strong>{
-</strong>  "event": "deposit_cleared",
+```json
+{  
+  "event": "deposit_cleared",
   "eventScheduledAt": "2026-03-03T01:25:11.984Z",
   "id": "603f0198770d6595e3c83e0d",
   "createdAt": "2026-03-03T01:25:10.512Z",
@@ -175,7 +178,7 @@ A deposit to a PayID also has `recipient.payid`. See [Deposits to a PayID](../..
     "externalId": "111222333"
   }
 }
-</code></pre>
+```
 
 </details>
 

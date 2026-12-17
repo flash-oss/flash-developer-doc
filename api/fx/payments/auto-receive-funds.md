@@ -27,10 +27,10 @@ Here is how it looks step by step.
 ### Funding Accounts&#x20;
 
 \
-To find which foreign currency bank account you need to deposit into, please visit [FlashConnect](https://connect.uat.flash-payments.com.au/) and locate the list of supported inbound currencies and their corresponding bank account numbers. It is referred to as the **“Funding Accounts”** throughout the user interface.
+To find which foreign currency bank account you need to deposit into, please visit [Flash Connect](https://connect.uat.flash-payments.com.au/) and locate the list of supported inbound currencies and their corresponding bank account numbers. It is referred to as the **“Funding Accounts”** throughout the user interface.
 
 {% hint style="info" %}
-You can simulate and test an international inbound payment with the FlashConnect tool in the UAT environment. Just go to the _FX Payments_ page and click "SEND TEST INBOUND PAYMENT".\
+You can simulate and test an international inbound payment with the Flash Connect tool in the UAT environment. Just go to the _FX Payments_ page and click "SEND TEST INBOUND PAYMENT".\
 \
 Additionally, you can test an international inbound payment sent by your [sub-client](../../accounts/virtual-account-numbers/) in the UAT. Just go to the _Sub-clients_ page, find the sub-client, and click "SEND TEST INBOUND PAYMENT".
 {% endhint %}

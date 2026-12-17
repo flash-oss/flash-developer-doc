@@ -29,3 +29,5 @@ If Flash Payments Compliance cancels a deposit, its status goes through these st
 If the bank rejects a refund, the status becomes `FAILED`, and the amount goes back to your balance. We do not send a webhook for `FAILED`, so check refunds with the [deposit](query-deposits.md#query-deposit-by-id) query.
 
 `REFUNDING`→`FAILED`
+
+Some deposits are `CONFIRMED` at once, for example a deposit from another Flash account. For these deposits, you receive only `deposit_cleared`.

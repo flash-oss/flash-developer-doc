@@ -171,3 +171,5 @@ mutation($input: ConversionInput!) {
 ```
 {% endtab %}
 {% endtabs %}
+
+The optional `callbackUri` receives the events of the conversion. Verify the `flashfx-signature` header of each request. See[ Ad hoc webhooks](../../basics/webhooks/adhoc-webhooks.md).
