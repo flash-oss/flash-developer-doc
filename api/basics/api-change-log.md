@@ -4,6 +4,12 @@ description: History of changes to this API schema
 
 # API change log
 
+## 2026-12-19
+
+### Added
+
+* New `REGISTERING` and `DEREGISTERING` values for the `status` of a [PayID](../accounts/virtual-account-numbers/sub-client-payids.md): the registration or the deregistration is in progress.
+
 ## 2026-12-16
 
 ### Added

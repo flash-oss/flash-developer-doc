@@ -89,7 +89,9 @@ mutation($input: RegisterAliasInput!) {
 {% endtabs %}
 
 {% hint style="info" %}
-Registration completes within the request. There is no webhook to wait for. When the reply is `ALIAS_REGISTERED`, the PayID is live and can receive payments immediately.
+When the reply is `ALIAS_REGISTERED`, the PayID is live and can receive payments immediately.
+
+When the reply is `ALIAS_REGISTRATION_REQUESTED`, the registration is in progress. The PayID has the status `REGISTERING`. It becomes `ACTIVE` shortly. There is no webhook for this change. To read the status, query the `aliases` of the sub-client. If the registration fails, the PayID is no longer listed.
 {% endhint %}
 
 #### **Listing a sub-client's PayIDs**
@@ -173,12 +175,16 @@ query($id: ID!) {
 
 * `ACTIVE` - registered and able to receive payments
 * `PENDING` - not yet able to receive payments: briefly while a registration completes
+* `REGISTERING` - registration is in progress. The PayID cannot receive payments yet and becomes `ACTIVE` shortly.
+* `DEREGISTERING` - deregistration is in progress. When it completes, the PayID is no longer listed.
 * `DISABLED` - temporarily disabled; please contact us
 * `PORTED` - being transferred to another financial institution
 
 #### **Deregistering a PayID**
 
-`deregisterAlias` releases the PayID: it stops receiving payments immediately and the alias becomes available for registration elsewhere.
+`deregisterAlias` releases the PayID: it stops receiving payments and the alias becomes available for registration elsewhere.
+
+When the reply is `ALIAS_DEREGISTERED`, the PayID stops receiving payments immediately. When the reply is `ALIAS_DEREGISTRATION_REQUESTED`, the PayID has the status `DEREGISTERING` until the deregistration completes. If the PayID is `ACTIVE` again, the deregistration did not complete. Try again or contact us.
 
 {% tabs %}
 {% tab title="JavaScript" %}
