@@ -7,7 +7,7 @@ description: >-
 
 # Withdrawal outcomes simulation
 
-To trigger a happy or unhappy path scenario, put the corresponding keyword in the `externalReference` field when you submit a withdrawal. The keyword instructs our system to automatically simulate that outcome instead of routing the withdrawal through the standard compliance and payout pipelines, which may require manual intervention by a compliance analyst.
+To trigger a happy or unhappy path scenario, put the corresponding keyword in the `externalReference` field when you submit a withdrawal. The keyword tells our system to simulate that outcome. Our automated checks still run. If they cancel the withdrawal, the keyword has no effect.
 
 {% hint style="warning" %}
 **Recipient bank details in UAT**
@@ -29,7 +29,7 @@ Please always provide accurate [sender](../senders/#create-a-sender) and [recipi
 Sender and recipient addresses are automatically validated when a transaction is created. If the address cannot be verified, the transaction will be flagged for review by our Compliance team, resulting in processing delays. To help ensure smooth and timely processing, please always provide complete and accurate address details.
 {% endhint %}
 
-You can simulate the behaviour. Your `externalReference` must include this text: `HALT_AML`. For example: `"testing HALT_AML attempt 2"`. The withdrawal will get stuck in <mark style="color:orange;">`REVIEWING`</mark> forever.
+You can simulate the behaviour. Your `externalReference` must include this text: `HALT_AML`. For example: `"testing HALT_AML attempt 2"`. The withdrawal goes to <mark style="color:orange;">`REVIEWING`</mark> and stays there. You receive `withdrawal_reviewing`.
 
 #### 2. Fails AML and gets cancelled
 
@@ -43,7 +43,7 @@ If our smart AML/TM checks stop your withdrawal for manual review, you can have 
 \
 This enables the transaction to continue as if it were approved by the compliance analyst. It can be particularly useful during your integration testing activities and also help with UAT regression testing later.
 
-If our checks stop the payout for review, the status becomes <mark style="color:orange;">`REVIEWING`</mark>, and you receive `withdrawal_reviewing`. If our checks do not stop the payout, `PUSH_AML` has no effect.
+If our checks stop the payout for review, the status becomes <mark style="color:orange;">`REVIEWING`</mark>, and you receive `withdrawal_reviewing`. If our checks do not stop the payout, `PUSH_AML` has no effect. To send the withdrawal to review every time, add `HALT_AML` to the same reference. For example: `"testing HALT_AML PUSH_AML attempt 6"`.
 
 #### 4. Request for Information (RFI) is initiated by the Flash Compliance Team
 
