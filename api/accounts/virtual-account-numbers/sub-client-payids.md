@@ -184,6 +184,8 @@ query($id: ID!) {
 
 When the reply is `ALIAS_DEREGISTRATION_REQUESTED`, the PayID has the status `DEREGISTERING` until the deregistration completes. If the PayID is `ACTIVE` again, the deregistration did not complete. Try again or contact us.
 
+You cannot deregister a PayID while its status is `REGISTERING` or `DEREGISTERING`. The reply is `ALIAS_NOT_DEREGISTERABLE`. Wait until the status changes, then try again.
+
 {% tabs %}
 {% tab title="JavaScript" %}
 ```javascript
@@ -256,6 +258,6 @@ To protect the PayID scheme, each sub-client can hold a small number of PayIDs, 
 PayIDs registered in UAT exist only in our simulation, they are not registered with the PayID scheme.
 {% endhint %}
 
-You can run the UAT simulation for any address at your approved domain and exercise registration, listing and deregistration freely. The permissions above still apply, so ask us to enable PayID registration and approve your domain on your UAT account as well.
+You can run the UAT simulation for any address at your approved domain and exercise registration, listing and deregistration freely. The permissions above still apply, so ask us to enable PayID registration and approve your domain on your UAT account as well. In UAT the registration completes immediately: the reply is `ALIAS_REGISTRATION_REQUESTED` and the PayID is `ACTIVE` when you query it.
 
 The deposit details in Flash Connect show the PayID as well. To simulate a payment to a PayID, open the Sub-clients page in [Flash Connect](https://connect.uat.flash-payments.com.au/login) UAT, find the sub-client, click "SEND TEST DEPOSIT" and pick one of its PayIDs. The deposit arrives with that PayID on its `recipient`.&#x20;
