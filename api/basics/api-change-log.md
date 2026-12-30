@@ -8,7 +8,7 @@ description: History of changes to this API schema
 
 ### Changed
 
-* `registerAlias` now replies with `ALIAS_REGISTRATION_REQUESTED` instead of `ALIAS_REGISTERED`, and `deregisterAlias` with `ALIAS_DEREGISTRATION_REQUESTED` instead of `ALIAS_DEREGISTERED`. A [PayID](../moving-funds/deposits/deposits-to-a-payid.md) can receive payments when its `status` is `ACTIVE`.
+* `registerAlias` now replies with `ALIAS_REGISTRATION_REQUESTED` instead of `ALIAS_REGISTERED`, and `deregisterAlias` with `ALIAS_DEREGISTRATION_REQUESTED` instead of `ALIAS_DEREGISTERED`. A [PayID](../accounts/virtual-account-numbers/sub-client-payids.md) can receive payments when its `status` is `ACTIVE`.
 
 ## 2026-12-19
 
