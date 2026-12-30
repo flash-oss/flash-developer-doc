@@ -79,8 +79,8 @@ mutation($input: RegisterAliasInput!) {
   "data": {
     "registerAlias": {
       "success": true,
-      "code": "ALIAS_REGISTERED",
-      "message": "The alias is registered and can receive payments."
+      "code": "ALIAS_REGISTRATION_REQUESTED",
+      "message": "The alias is being registered. It can receive payments once it is active."
     }
   }
 }
@@ -89,8 +89,6 @@ mutation($input: RegisterAliasInput!) {
 {% endtabs %}
 
 {% hint style="info" %}
-When the reply is `ALIAS_REGISTERED`, the PayID is live and can receive payments immediately.
-
 When the reply is `ALIAS_REGISTRATION_REQUESTED`, the registration is in progress. The PayID has the status `REGISTERING`. It becomes `ACTIVE` shortly. There is no webhook for this change. To read the status, query the `aliases` of the sub-client. If the registration fails, the PayID is no longer listed.
 {% endhint %}
 
@@ -184,7 +182,7 @@ query($id: ID!) {
 
 `deregisterAlias` releases the PayID: it stops receiving payments and the alias becomes available for registration elsewhere.
 
-When the reply is `ALIAS_DEREGISTERED`, the PayID stops receiving payments immediately. When the reply is `ALIAS_DEREGISTRATION_REQUESTED`, the PayID has the status `DEREGISTERING` until the deregistration completes. If the PayID is `ACTIVE` again, the deregistration did not complete. Try again or contact us.
+When the reply is `ALIAS_DEREGISTRATION_REQUESTED`, the PayID has the status `DEREGISTERING` until the deregistration completes. If the PayID is `ACTIVE` again, the deregistration did not complete. Try again or contact us.
 
 {% tabs %}
 {% tab title="JavaScript" %}
@@ -233,8 +231,8 @@ mutation($input: DeregisterAliasInput!) {
   "data": {
     "deregisterAlias": {
       "success": true,
-      "code": "ALIAS_DEREGISTERED",
-      "message": "Alias deregistered"
+      "code": "ALIAS_DEREGISTRATION_REQUESTED",
+      "message": "Alias deregistration requested"
     }
   }
 }
